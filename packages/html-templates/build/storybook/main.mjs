@@ -30,7 +30,7 @@ export default {
     mergeConfig(config, {
       plugins: [svgr()],
       resolve: {
-        // Render with preact, the same as the production build (see build/webpack/resolve.js).
+        // Render with preact, the same as the production build (see vite.config.mjs).
         // No @vitejs/plugin-react here: its React Refresh runtime is not supported by preact/compat.
         alias: {
           react: 'preact/compat',
@@ -43,7 +43,7 @@ export default {
       esbuild: {
         jsx: 'automatic',
       },
-      // Mirrors build/webpack/define.js
+      // Mirrors the `define` in vite.config.mjs
       define: {
         __VERSION__: JSON.stringify(pkg.version),
         __PRODUCTION__: JSON.stringify(isProduction),
