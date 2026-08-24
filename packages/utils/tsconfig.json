@@ -1,5 +1,8 @@
 {
   "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2019.Array", "DOM"]
+  },
   "include": ["src/**/*"],
   "exclude": ["**/__tests__/*"]
 }
