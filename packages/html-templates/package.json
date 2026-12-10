@@ -68,7 +68,7 @@
     "rimraf": "6.1.4",
     "stats-webpack-plugin": "0.7.0",
     "storybook": "11.0.0",
-    "vite": "8.4.0",
+    "vite": "8.4.2",
     "vite-plugin-svgr": "5.2.0",
     "vitest": "5.1.2",
     "webpack": "^5.113.0",

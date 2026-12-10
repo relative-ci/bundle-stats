@@ -72,7 +72,7 @@
   "peerDependencies": {
     "rolldown": "^1.0.0-beta.0",
     "rollup": "^4.70.1",
-    "vite": "^8.4.0"
+    "vite": "^8.4.2"
   },
   "peerDependenciesMeta": {
     "rolldown": {
