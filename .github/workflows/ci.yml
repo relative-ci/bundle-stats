@@ -32,9 +32,7 @@ jobs:
           # add glob on the first directory to force paths relative to current directory
           path: |
             packages*/*/lib/**
-            packages*/*/lib-esm/**
             packages*/*/dist/**
-            packages*/*/types/**
             packages/cli/__fixtures__/*
 
       # Publish new version to local registry
