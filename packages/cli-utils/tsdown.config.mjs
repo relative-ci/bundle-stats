@@ -5,9 +5,8 @@ export default defineConfig({
   outDir: 'lib',
   format: ['cjs', 'esm'],
   deps: {
-    // CJS-only packages: Node's native ESM resolver cannot detect their named
-    // exports, so inline them to keep the ESM output loadable by Node directly.
-    // Match subpath imports too (eg: `stream-json/Assembler`).
+    // ESM-only packages: inline them so the CJS output does not `require()` ESM
+    // modules. Match subpath imports too (eg: `stream-json/assembler.js`).
     alwaysBundle: [/^stream-json(\/|$)/, /^stream-chain(\/|$)/],
   },
   dts: true,
