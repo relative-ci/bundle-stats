@@ -55,7 +55,7 @@
     "tslib": "2.9.1"
   },
   "devDependencies": {
-    "@rollup/plugin-commonjs": "29.0.3",
+    "@rollup/plugin-commonjs": "29.1.0",
     "@rollup/plugin-node-resolve": "16.0.3",
     "@rollup/plugin-typescript": "12.3.1",
     "@tsconfig/node16": "16.1.10",
