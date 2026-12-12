@@ -1,6 +1,5 @@
 import isDate from 'lodash/isDate';
 
-// @ts-ignore
 const getNavigatorLanguages = (): Array<string> | string =>
   (typeof window !== 'undefined' &&
     typeof window.navigator !== 'undefined' && [...window.navigator.languages]) ||

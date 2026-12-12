@@ -68,7 +68,6 @@
     "@types/update-notifier": "6.0.9",
     "@types/yargs": "^17.0.20",
     "http-server": "14.1.1",
-    "jest": "^30.5.0",
     "rimraf": "6.1.4",
     "tsdown": "0.23.7",
     "typescript": "5.9.3",
