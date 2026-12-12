@@ -56,8 +56,6 @@
   "devDependencies": {
     "@types/find-cache-dir": "^3.2.1",
     "@types/lodash": "4.17.27",
-    "@types/stream-chain": "^2.0.1",
-    "@types/stream-json": "^1.7.3",
     "memfs": "4.80.1",
     "rimraf": "6.1.4",
     "tsdown": "0.22.14",

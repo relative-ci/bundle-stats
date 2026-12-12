@@ -1,13 +1,11 @@
 import { createReadStream } from 'fs';
-import { parser } from 'stream-json';
 import { chain } from 'stream-chain';
-import Asm from 'stream-json/Assembler';
+import { parserStream } from 'stream-json';
+import Assembler from 'stream-json/assembler.js';
 
-export const readJSONStream = <T = unknown>(filepath: string): Promise<T> => {
-  const pipeline = chain([createReadStream(filepath), parser()]);
-  const asm = Asm.connectTo(pipeline);
-
-  return new Promise((fulfill) => {
-    asm.on('done', (data) => fulfill(data.current));
+export const readJSONStream = <T = unknown>(filepath: string): Promise<T> =>
+  new Promise((resolve, reject) => {
+    const pipeline = chain([createReadStream(filepath), parserStream()]);
+    pipeline.on('error', reject);
+    Assembler.connectTo<T>(pipeline, { onDone: (asm) => resolve(asm.current as T) });
   });
-};
