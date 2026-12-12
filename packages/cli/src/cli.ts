@@ -1,5 +1,9 @@
 import path from 'path';
+// yargs is bundled (ESM only), see tsdown.config.mjs
+// eslint-disable-next-line import/no-extraneous-dependencies
 import yargs from 'yargs';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { hideBin } from 'yargs/helpers';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import updateNotifier, { type Package } from 'update-notifier';
 
@@ -17,7 +21,11 @@ export default async function cli(pkg: Package) {
   }
 
   // Generate demo report and skip processing
-  const { demo } = yargs.options({ demo: { type: 'boolean', default: false } }).parseSync();
+  const { demo } = yargs(hideBin(process.argv))
+    .options({ demo: { type: 'boolean', default: false } })
+    .help(false)
+    .version(false)
+    .parseSync();
 
   if (demo) {
     await run({
@@ -35,7 +43,7 @@ export default async function cli(pkg: Package) {
     return;
   }
 
-  const args = yargs
+  const args = yargs(hideBin(process.argv))
     .usage('Usage: $0 OPTIONS [STATS_FILE]...')
     .demandCommand(1, 'Webpack stats file path is required.')
     .option('out-dir', {
@@ -73,6 +81,7 @@ export default async function cli(pkg: Package) {
       type: 'boolean',
       default: false,
     })
+    .version(String(pkg.version))
     .alias('d', 'out-dir')
     .alias('h', 'help')
     .alias('v', 'version')
