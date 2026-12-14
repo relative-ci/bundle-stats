@@ -56,7 +56,7 @@
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "29.1.1",
-    "@rollup/plugin-node-resolve": "16.0.3",
+    "@rollup/plugin-node-resolve": "16.1.0",
     "@rollup/plugin-typescript": "12.3.1",
     "@tsconfig/node16": "16.1.10",
     "@types/jest": "30.0.0",
