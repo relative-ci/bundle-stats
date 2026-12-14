@@ -1,5 +1,8 @@
 import path from 'path';
+// eslint-disable-next-line import/no-extraneous-dependencies
 import yargs from 'yargs';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { hideBin } from 'yargs/helpers';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import updateNotifier, { type Package } from 'update-notifier';
 
@@ -16,8 +19,12 @@ export default async function cli(pkg: Package) {
     notifier.notify();
   }
 
+  const argv = hideBin(process.argv);
+
   // Generate demo report and skip processing
-  const { demo } = yargs.options({ demo: { type: 'boolean', default: false } }).parseSync();
+  const { demo } = yargs(argv)
+    .options({ demo: { type: 'boolean', default: false } })
+    .parseSync();
 
   if (demo) {
     await run({
@@ -35,7 +42,7 @@ export default async function cli(pkg: Package) {
     return;
   }
 
-  const args = yargs
+  const args = yargs(argv)
     .usage('Usage: $0 OPTIONS [STATS_FILE]...')
     .demandCommand(1, 'Webpack stats file path is required.')
     .option('out-dir', {
@@ -76,6 +83,7 @@ export default async function cli(pkg: Package) {
     .alias('d', 'out-dir')
     .alias('h', 'help')
     .alias('v', 'version')
+    .version(pkg.version)
     .help()
     .parseSync();
 
