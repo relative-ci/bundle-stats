@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - master
+      - v5
     tags:
       - v*
   pull_request:
