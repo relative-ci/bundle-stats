@@ -4,6 +4,7 @@ import { outputFile } from 'fs-extra';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { Listr } from 'listr2';
 import { get } from 'lodash';
+// eslint-disable-next-line import/no-extraneous-dependencies
 import boxen from 'boxen';
 import type { StatsCompilation } from 'webpack';
 import { createJobs, createReport } from '@bundle-stats/utils';
