@@ -1,6 +1,7 @@
 /* eslint-disable no-console */
 import path from 'path';
 import { outputFile } from 'fs-extra';
+// eslint-disable-next-line import/no-extraneous-dependencies
 import { Listr } from 'listr2';
 import { get } from 'lodash';
 import boxen from 'boxen';
