@@ -1,6 +1,6 @@
-const { BundleStatsWebpackPlugin } = require('bundle-stats-webpack-plugin');
+import { BundleStatsWebpackPlugin } from 'bundle-stats-webpack-plugin';
 
-module.exports =
+const createBundleStatsPlugin =
   (pluginOptions = {}) =>
   (nextConfig = {}) => ({
     ...nextConfig,
@@ -24,3 +24,8 @@ module.exports =
       return config;
     },
   });
+
+export default createBundleStatsPlugin;
+
+// Allow `require('next-plugin-bundle-stats')` (require(esm)) to return the function directly
+export { createBundleStatsPlugin as 'module.exports' };

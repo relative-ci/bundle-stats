@@ -1,7 +1,7 @@
-const { defineConfig } = require('rollup');
-const { bundleStats } = require('rollup-plugin-bundle-stats');
+import { defineConfig } from 'rollup';
+import { bundleStats } from 'rollup-plugin-bundle-stats';
 
-module.exports = (bundleStatsOptions = {}) =>
+export default (bundleStatsOptions = {}) =>
   defineConfig({
     input: './src/index.js',
     output: {

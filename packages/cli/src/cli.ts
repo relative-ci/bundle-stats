@@ -1,9 +1,6 @@
 import path from 'path';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import yargs from 'yargs';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import { hideBin } from 'yargs/helpers';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import updateNotifier, { type Package } from 'update-notifier';
 
 import run from './run';
@@ -34,8 +31,8 @@ export default async function cli(pkg: Package) {
       json: true,
       outDir: DEFAULT_OUTPUT_DIR,
       artifactFilepaths: [
-        path.resolve(__dirname, '../__fixtures__/webpack-stats.current.json'),
-        path.resolve(__dirname, '../__fixtures__/webpack-stats.baseline.json'),
+        path.resolve(import.meta.dirname, '../__fixtures__/webpack-stats.current.json'),
+        path.resolve(import.meta.dirname, '../__fixtures__/webpack-stats.baseline.json'),
       ],
     });
 

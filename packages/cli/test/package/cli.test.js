@@ -1,9 +1,11 @@
-const os = require('os');
-const path = require('path');
-const util = require('util');
-const fs = require('fs/promises');
+import os from 'os';
+import path from 'path';
+import util from 'util';
+import fs from 'fs/promises';
+import childProcess from 'child_process';
+import { afterEach, describe, expect, test } from 'vitest';
 
-const exec = util.promisify(require('child_process').exec);
+const exec = util.promisify(childProcess.exec);
 
 describe('CLI', () => {
   afterEach(() => fs.rm('dist', { recursive: true, force: true }));

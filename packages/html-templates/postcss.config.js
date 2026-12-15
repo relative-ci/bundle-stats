@@ -1,5 +1,5 @@
-const autoprefix = require('autoprefixer');
+import autoprefix from 'autoprefixer';
 
-module.exports = () => ({
+export default () => ({
   plugins: [autoprefix],
 });

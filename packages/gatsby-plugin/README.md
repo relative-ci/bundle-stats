@@ -47,6 +47,8 @@ or
 yarn add --dev gatsby-plugin-bundle-stats
 ```
 
+> **Note:** gatsby-plugin-bundle-stats is published as an ES module and requires Node.js >= 22.12 and Gatsby >= 5.3.
+
 ## Available options
 
 See [bundle-stats-webpack-plugin options](https://github.com/relative-ci/bundle-stats/tree/master/packages/webpack-plugin#bundlestatswebpackpluginoptions).

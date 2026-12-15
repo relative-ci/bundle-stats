@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 
-// eslint-disable-next-line import/extensions
-const { cli } = require('..');
-const packageInfo = require('../package.json');
+import { cli } from '../lib/index.mjs';
+import packageInfo from '../package.json' with { type: 'json' };
 
 cli(packageInfo);

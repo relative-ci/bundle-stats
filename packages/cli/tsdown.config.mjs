@@ -3,12 +3,11 @@ import { defineConfig } from 'tsdown';
 export default defineConfig({
   outDir: 'lib',
   entry: './src/index.ts',
-  format: 'cjs',
-  outputOptions: {
-    entryFileNames: '[name].js',
-  },
+  format: 'esm',
   deps: {
-    alwaysBundle: ['update-notifier', 'yargs', 'listr2', 'boxen'],
+    // Rewrite subpath imports of packages without an `exports` map (eg: `lodash/get`)
+    // to the actual file (`lodash/get.js`), so Node's ESM resolver can load them.
+    resolveDepSubpath: true,
   },
   dts: false,
   unbundle: false,
