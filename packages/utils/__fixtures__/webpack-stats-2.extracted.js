@@ -1,4 +1,4 @@
-module.exports = {
+export default {
   builtAt: 1546300800000,
   hash: 'defg1234',
   assets: [
