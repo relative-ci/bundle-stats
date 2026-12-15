@@ -11,11 +11,16 @@ advanceTo(new Date(2020, 10, 30));
 
 vi.setConfig({ testTimeout: 10 * 1000 });
 
-const CONTEXT = path.join(__dirname, '../../test/package/app');
+const CONTEXT = path.join(import.meta.dirname, '../../test/package/app');
+
+const run = (compiler) =>
+  new Promise((resolve, reject) => {
+    compiler.run((error, stats) => (error ? reject(error) : resolve(stats)));
+  });
 
 describe('webpack plugin', () => {
-  test('default config', () => {
-    expect.assertions(3);
+  test('default config', async () => {
+    expect.assertions(2);
 
     const compiler = webpack({
       mode: 'production',
@@ -24,20 +29,15 @@ describe('webpack plugin', () => {
     });
     compiler.outputFileSystem = new MemoryFS();
 
-    return new Promise((resolve) => {
-      compiler.run((error, stats) => {
-        expect(error).toEqual(null);
-        expect(stats.hasErrors()).toBe(false);
-        const { assets } = stats.toJson({ source: false, assets: true });
-        const bundleStatsAsset = assets.find((asset) => asset.name.match(/bundle-stats\.html$/));
-        expect(bundleStatsAsset).toBeTruthy();
-        resolve();
-      });
-    });
+    const stats = await run(compiler);
+    expect(stats.hasErrors()).toBe(false);
+    const { assets } = stats.toJson({ source: false, assets: true });
+    const bundleStatsAsset = assets.find((asset) => asset.name.match(/bundle-stats\.html$/));
+    expect(bundleStatsAsset).toBeTruthy();
   });
 
-  test('baseline', () => {
-    expect.assertions(4);
+  test('baseline', async () => {
+    expect.assertions(3);
 
     const compiler = webpack({
       mode: 'production',
@@ -46,28 +46,23 @@ describe('webpack plugin', () => {
     });
     compiler.outputFileSystem = new MemoryFS();
 
-    return new Promise((resolve) => {
-      compiler.run((error, stats) => {
-        expect(error).toEqual(null);
-        expect(stats.hasErrors()).toBe(false);
-        const { assets } = stats.toJson({ source: false, assets: true });
-        const bundleStatsAsset = assets.find((asset) => asset.name.match(/bundle-stats\.html$/));
-        expect(bundleStatsAsset).toBeTruthy();
-        const baselineAsset = assets.find((asset) =>
-          asset.name.match(/node_modules\/\.cache\/bundle-stats\/baseline\.json$/),
-        );
-        expect(baselineAsset).toBeTruthy();
-        resolve();
-      });
-    });
+    const stats = await run(compiler);
+    expect(stats.hasErrors()).toBe(false);
+    const { assets } = stats.toJson({ source: false, assets: true });
+    const bundleStatsAsset = assets.find((asset) => asset.name.match(/bundle-stats\.html$/));
+    expect(bundleStatsAsset).toBeTruthy();
+    const baselineAsset = assets.find((asset) =>
+      asset.name.match(/node_modules\/\.cache\/bundle-stats\/baseline\.json$/),
+    );
+    expect(baselineAsset).toBeTruthy();
   });
 
   describe('compare', () => {
     // Create default baseline file
-    const outputDir = path.join(__dirname, '../../node_modules/.cache/bundle-stats');
+    const outputDir = path.join(import.meta.dirname, '../../node_modules/.cache/bundle-stats');
     const baselineFilepath = path.join(outputDir, 'baseline.json');
     // Create custom baseline file
-    const customOutputDir = path.join(__dirname, 'dist');
+    const customOutputDir = path.join(import.meta.dirname, 'dist');
     const customBaselineFilepath = path.join(customOutputDir, 'custom-baseline.json');
 
     beforeEach(async () => {
@@ -106,7 +101,7 @@ describe('webpack plugin', () => {
       await fs.rm(customBaselineFilepath);
     });
 
-    test('should compare with baseline.json', () => {
+    test('should compare with baseline.json', async () => {
       const compiler = webpack({
         mode: 'production',
         context: CONTEXT,
@@ -114,34 +109,29 @@ describe('webpack plugin', () => {
       });
       compiler.outputFileSystem = new MemoryFS();
 
-      return new Promise((resolve) => {
-        compiler.run((error, stats) => {
-          expect(error).toEqual(null);
-          expect(stats.hasErrors()).toBe(false);
+      const stats = await run(compiler);
+      expect(stats.hasErrors()).toBe(false);
 
-          /* eslint-disable no-console */
-          expect(console.warn).not.toHaveBeenCalledWith(
-            'Missing baseline stats, see "baseline" option.',
-          );
-          expect(console.info).toHaveBeenCalledWith(
-            'Reading baseline data from ../node_modules/.cache/bundle-stats/baseline.json.',
-          );
-          expect(console.info).toHaveBeenCalledWith('Bundle Size — 27B (+35%).');
-          /* eslint-enable no-console */
+      /* eslint-disable no-console */
+      expect(console.warn).not.toHaveBeenCalledWith(
+        'Missing baseline stats, see "baseline" option.',
+      );
+      expect(console.info).toHaveBeenCalledWith(
+        'Reading baseline data from ../node_modules/.cache/bundle-stats/baseline.json.',
+      );
+      expect(console.info).toHaveBeenCalledWith('Bundle Size — 27B (+35%).');
+      /* eslint-enable no-console */
 
-          const { assets } = stats.toJson({ source: false, assets: true });
-          const bundleStatsAsset = assets.find((asset) => asset.name.match(/bundle-stats\.html$/));
-          expect(bundleStatsAsset).toBeTruthy();
-          resolve();
-        });
-      });
+      const { assets } = stats.toJson({ source: false, assets: true });
+      const bundleStatsAsset = assets.find((asset) => asset.name.match(/bundle-stats\.html$/));
+      expect(bundleStatsAsset).toBeTruthy();
     });
 
-    test('should compare and save baseline with custom baseline.json', () => {
+    test('should compare and save baseline with custom baseline.json', async () => {
       const compiler = webpack({
         mode: 'production',
         output: {
-          path: path.join(__dirname, 'dist'),
+          path: path.join(import.meta.dirname, 'dist'),
         },
         context: CONTEXT,
         plugins: [
@@ -154,32 +144,26 @@ describe('webpack plugin', () => {
       });
       compiler.outputFileSystem = new MemoryFS();
 
-      return new Promise((resolve) => {
-        compiler.run((error, stats) => {
-          expect(error).toEqual(null);
-          expect(stats.hasErrors()).toBe(false);
+      const stats = await run(compiler);
+      expect(stats.hasErrors()).toBe(false);
 
-          /* eslint-disable no-console */
-          expect(console.warn).not.toHaveBeenCalledWith(
-            'Missing baseline stats, see "baseline" option.',
-          );
-          expect(console.info).toHaveBeenCalledWith(
-            'Reading baseline data from ./custom-baseline.json.',
-          );
-          expect(console.info).toHaveBeenCalledWith('Bundle Size — 27B (+8%).');
-          /* eslint-enable no-console */
+      /* eslint-disable no-console */
+      expect(console.warn).not.toHaveBeenCalledWith(
+        'Missing baseline stats, see "baseline" option.',
+      );
+      expect(console.info).toHaveBeenCalledWith(
+        'Reading baseline data from ./custom-baseline.json.',
+      );
+      expect(console.info).toHaveBeenCalledWith('Bundle Size — 27B (+8%).');
+      /* eslint-enable no-console */
 
-          const { assets } = stats.toJson({ source: false, assets: true });
+      const { assets } = stats.toJson({ source: false, assets: true });
 
-          const bundleStatsAsset = assets.find((asset) => asset.name.match(/bundle-stats\.html$/));
-          expect(bundleStatsAsset).toBeTruthy();
+      const bundleStatsAsset = assets.find((asset) => asset.name.match(/bundle-stats\.html$/));
+      expect(bundleStatsAsset).toBeTruthy();
 
-          const baselineAsset = assets.find((asset) => asset.name === 'custom-baseline.json');
-          expect(baselineAsset).toBeTruthy();
-
-          resolve();
-        });
-      });
+      const baselineAsset = assets.find((asset) => asset.name === 'custom-baseline.json');
+      expect(baselineAsset).toBeTruthy();
     });
   });
 });
