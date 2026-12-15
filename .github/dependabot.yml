@@ -18,14 +18,10 @@ updates:
     target-branch: "master"
     open-pull-requests-limit: 25
     groups:
-      babel:
-        patterns:
-          - "@babel/*"
       jest:
         patterns:
           - "jest"
           - "jest-cli"
-          - "babel-jest"
           - "jest-environment-jsdom"
       playwright:
         patterns:
