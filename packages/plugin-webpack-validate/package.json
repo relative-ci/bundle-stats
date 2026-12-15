@@ -43,7 +43,7 @@
     "rimraf": "6.1.6",
     "tsdown": "0.22.14",
     "typescript": "5.9.3",
-    "vitest": "4.1.11"
+    "vitest": "5.1.2"
   },
   "dependencies": {
     "lodash": "4.18.1",
