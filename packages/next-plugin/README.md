@@ -47,6 +47,8 @@ or
 yarn add --dev next-plugin-bundle-stats
 ```
 
+> **Note:** next-plugin-bundle-stats is published as an ES module and requires Node.js >= 22.12. CommonJS configuration files can still load it with `require()`.
+
 ## Available options
 
 See [bundle-stats-webpack-plugin options](https://github.com/relative-ci/bundle-stats/tree/master/packages/webpack-plugin#bundlestatswebpackpluginoptions).
@@ -54,21 +56,21 @@ See [bundle-stats-webpack-plugin options](https://github.com/relative-ci/bundle-
 ## Examples of usage
 
 ```js
-// In your next.config.js
-const createBundleStatsPlugin = require('next-plugin-bundle-stats');
+// In your next.config.mjs
+import createBundleStatsPlugin from 'next-plugin-bundle-stats';
 
 const withBundleStatsPlugin = createBundleStatsPlugin();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {};
 
-module.exports = withBundleStatsPlugin(nextConfig);
+export default withBundleStatsPlugin(nextConfig);
 ```
 
 or with custom options:
 ```js
-// In your next.config.js
-const createBundleStatsPlugin = require('next-plugin-bundle-stats');
+// In your next.config.mjs
+import createBundleStatsPlugin from 'next-plugin-bundle-stats';
 
 const withBundleStatsPlugin = createBundleStatsPlugin({
   outDir: '../artifacts'
@@ -77,7 +79,7 @@ const withBundleStatsPlugin = createBundleStatsPlugin({
 /** @type {import('next').NextConfig} */
 const nextConfig = {};
 
-module.exports = withBundleStatsPlugin(nextConfig);
+export default withBundleStatsPlugin(nextConfig);
 ```
 
 ## Other packages

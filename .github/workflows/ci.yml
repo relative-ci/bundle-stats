@@ -38,7 +38,14 @@ jobs:
 
       # Publish new version to local registry
       - name: Run local npm registry
+        shell: bash
         run: ./scripts/local-registry.sh &
+
+      - name: Wait for local npm registry
+        shell: bash
+        run: |
+          npx wait-on --timeout 60000 http://localhost:4873/-/ping
+          npm config get registry | grep -q 'localhost:4873'
 
       - name: Publish bundle-stats packages locally
         run: ./scripts/local-registry-publish.sh
@@ -175,10 +182,17 @@ jobs:
           name: local-registry
 
       - name: Install dependencies
-        run: npm install -g verdaccio@v5
+        run: npm install -g verdaccio@v5 wait-on@9
 
       - name: Run local npm registry
+        shell: bash
         run: ./scripts/local-registry.sh &
+
+      - name: Wait for local npm registry
+        shell: bash
+        run: |
+          wait-on --timeout 60000 http://localhost:4873/-/ping
+          npm config get registry | grep -q 'localhost:4873'
 
       - name: Test package
         run: npm run test:package
@@ -226,10 +240,17 @@ jobs:
           name: local-registry
 
       - name: Install verdaccio
-        run: npm install -g verdaccio@v5
+        run: npm install -g verdaccio@v5 wait-on@9
 
       - name: Run local npm registry
+        shell: bash
         run: ./scripts/local-registry.sh &
+
+      - name: Wait for local npm registry
+        shell: bash
+        run: |
+          wait-on --timeout 60000 http://localhost:4873/-/ping
+          npm config get registry | grep -q 'localhost:4873'
 
       - name: Test package
         run: npm run test:package -- -t ${{ matrix.webpack }}
@@ -273,15 +294,22 @@ jobs:
           name: local-registry
 
       - name: Install verdaccio
-        run: npm install -g verdaccio@v5
+        run: npm install -g verdaccio@v5 wait-on@9
 
       - name: Run local npm registry
+        shell: bash
         run: ./scripts/local-registry.sh &
+
+      - name: Wait for local npm registry
+        shell: bash
+        run: |
+          wait-on --timeout 60000 http://localhost:4873/-/ping
+          npm config get registry | grep -q 'localhost:4873'
 
       - name: Install test dependencies
         run: |
-          npm install --force --legacy-peer-deps
-          npm install --no-save --force --legacy-peer-deps rollup@${{ matrix.rollup }}
+          npm install --force
+          npm install --no-save --force rollup@${{ matrix.rollup }}
         working-directory: packages/rollup-plugin/test/package
 
       - name: Test package

@@ -2,8 +2,15 @@
   "name": "@bundle-stats/html-templates",
   "version": "5.0.0-alpha.1",
   "description": "HTML templates for report generation.",
-  "main": "index.js",
-  "types": "types.d.ts",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./types.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types.d.ts",
+      "default": "./index.js"
+    }
+  },
   "scripts": {
     "build": "rimraf ./dist && cross-env NODE_ENV=production vite build",
     "build-storybook": "storybook build -c ./build/storybook",

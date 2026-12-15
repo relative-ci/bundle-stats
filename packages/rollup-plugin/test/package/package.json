@@ -1,13 +1,15 @@
 {
   "name": "test-rollup-plugin-bundle-stats",
   "version": "1.0.0",
+  "type": "module",
   "scripts": {
     "build": "rollup -c",
-    "test": "jest"
+    "test": "vitest run"
   },
   "devDependencies": {
     "memfs": "4.2.1",
     "rollup-plugin-bundle-stats": "*",
-    "jest": "^29.6.1"
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2"
   }
 }

@@ -1,9 +1,10 @@
-const path = require('path');
-const { vol } = require('memfs'); // eslint-disable-line
-const fs = require('fs/promises');
-const { rollup } = require('rollup');
+import path from 'path';
+import fs from 'fs/promises';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { vol } from 'memfs';
+import { rollup } from 'rollup';
 
-const rollupConfig = require('./rollup.config');
+import rollupConfig from './rollup.config';
 
 const SOURCE_BASELINE = {
   assets: [
@@ -14,7 +15,7 @@ const SOURCE_BASELINE = {
   ],
 };
 
-jest.mock('fs/promises');
+vi.mock('fs/promises');
 
 async function build(bundleStatsConfig) {
   const config = rollupConfig(bundleStatsConfig);
@@ -30,15 +31,24 @@ describe('rollup plugin package', () => {
   test('should generate bundle stats report', async () => {
     await build();
 
-    const reportFile = await fs.readFile(path.join(__dirname, 'dist/bundle-stats.html'), 'utf-8');
+    const reportFile = await fs.readFile(
+      path.join(import.meta.dirname, 'dist/bundle-stats.html'),
+      'utf-8',
+    );
     expect(reportFile).toContain('<title>Bundle Size — 28B (+100%). - BundleStats</title>');
   });
 
   test('should generate bundle stats report with json output', async () => {
     await build({ json: true });
 
-    const reportHTML = await fs.readFile(path.join(__dirname, 'dist/bundle-stats.html'), 'utf-8');
-    const reportJSON = await fs.readFile(path.join(__dirname, 'dist/bundle-stats.json'), 'utf-8');
+    const reportHTML = await fs.readFile(
+      path.join(import.meta.dirname, 'dist/bundle-stats.html'),
+      'utf-8',
+    );
+    const reportJSON = await fs.readFile(
+      path.join(import.meta.dirname, 'dist/bundle-stats.json'),
+      'utf-8',
+    );
 
     expect(reportHTML).toContain('<title>Bundle Size — 28B (+100%). - BundleStats</title>');
     expect(reportJSON).toContain('"text": "Bundle Size — 28B (+100%)."');
@@ -48,11 +58,11 @@ describe('rollup plugin package', () => {
     await build({ json: true, outDir: 'artifacts' });
 
     const reportHTML = await fs.readFile(
-      path.join(__dirname, 'dist/artifacts/bundle-stats.html'),
+      path.join(import.meta.dirname, 'dist/artifacts/bundle-stats.html'),
       'utf-8',
     );
     const reportJSON = await fs.readFile(
-      path.join(__dirname, 'dist/artifacts/bundle-stats.json'),
+      path.join(import.meta.dirname, 'dist/artifacts/bundle-stats.json'),
       'utf-8',
     );
 
@@ -63,7 +73,10 @@ describe('rollup plugin package', () => {
   describe('compare with baseline', () => {
     test('should generate bundle stats reports with default baseline and save', async () => {
       // Prime baseline.json
-      const baselinePath = path.join(__dirname, 'node_modules/.cache/bundle-stats/baseline.json');
+      const baselinePath = path.join(
+        import.meta.dirname,
+        'node_modules/.cache/bundle-stats/baseline.json',
+      );
 
       vol.fromJSON({
         [baselinePath]: JSON.stringify(SOURCE_BASELINE),
@@ -71,7 +84,10 @@ describe('rollup plugin package', () => {
 
       await build({ baseline: true });
 
-      const reportHTML = await fs.readFile(path.join(__dirname, 'dist/bundle-stats.html'), 'utf-8');
+      const reportHTML = await fs.readFile(
+        path.join(import.meta.dirname, 'dist/bundle-stats.html'),
+        'utf-8',
+      );
       expect(reportHTML).toContain('<title>Bundle Size — 28B (+40%). - BundleStats</title>');
 
       const baselineContent = await fs.readFile(baselinePath, 'utf-8');
@@ -80,7 +96,7 @@ describe('rollup plugin package', () => {
 
     test('should generate bundle stats reports with custom baseline and save', async () => {
       // Prime baseline.json
-      const baselinePath = path.join(__dirname, 'dist', 'custom-baseline.json');
+      const baselinePath = path.join(import.meta.dirname, 'dist', 'custom-baseline.json');
 
       vol.fromJSON({
         [baselinePath]: JSON.stringify(SOURCE_BASELINE),
@@ -88,7 +104,10 @@ describe('rollup plugin package', () => {
 
       await build({ baseline: true, baselineFilepath: 'custom-baseline.json' });
 
-      const reportHTML = await fs.readFile(path.join(__dirname, 'dist/bundle-stats.html'), 'utf-8');
+      const reportHTML = await fs.readFile(
+        path.join(import.meta.dirname, 'dist/bundle-stats.html'),
+        'utf-8',
+      );
       expect(reportHTML).toContain('<title>Bundle Size — 28B (+40%). - BundleStats</title>');
 
       const baselineContent = await fs.readFile(baselinePath, 'utf-8');

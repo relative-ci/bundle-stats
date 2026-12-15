@@ -2,24 +2,17 @@
   "name": "@bundle-stats/plugin-webpack-validate",
   "version": "5.0.0-alpha.1",
   "description": "BundleStats webpack validate plugin",
-  "main": "./lib/index.cjs",
-  "module": "./lib/index.mjs",
-  "types": "./lib/index.d.cts",
+  "main": "./lib/index.mjs",
+  "types": "./lib/index.d.mts",
   "exports": {
     ".": {
-      "import": {
-        "types": "./lib/index.d.mts",
-        "default": "./lib/index.mjs"
-      },
-      "require": {
-        "types": "./lib/index.d.cts",
-        "default": "./lib/index.cjs"
-      }
+      "types": "./lib/index.d.mts",
+      "default": "./lib/index.mjs"
     }
   },
   "sideEffects": false,
   "engines": {
-    "node": ">= 22.0"
+    "node": ">= 22.12"
   },
   "directories": {
     "lib": "lib"

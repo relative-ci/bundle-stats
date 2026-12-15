@@ -2,54 +2,29 @@
   "name": "@bundle-stats/utils",
   "version": "5.0.0-alpha.1",
   "description": "BundleStats utils",
-  "main": "./lib/index.cjs",
-  "module": "./lib/index.mjs",
+  "main": "./lib/index.mjs",
   "types": "./lib/types/index.d.ts",
   "exports": {
     ".": {
-      "import": {
-        "types": "./lib/types/index.d.ts",
-        "default": "./lib/index.mjs"
-      },
-      "require": {
-        "types": "./lib/types/index.d.ts",
-        "default": "./lib/index.cjs"
-      }
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.mjs"
     },
     "./webpack": {
-      "import": {
-        "types": "./lib/types/webpack/index.d.ts",
-        "default": "./lib/webpack.mjs"
-      },
-      "require": {
-        "types": "./lib/types/webpack/index.d.ts",
-        "default": "./lib/webpack.cjs"
-      }
+      "types": "./lib/types/webpack/index.d.ts",
+      "default": "./lib/webpack.mjs"
     },
     "./browsertime": {
-      "import": {
-        "types": "./lib/types/browsertime/index.d.ts",
-        "default": "./lib/browsertime.mjs"
-      },
-      "require": {
-        "types": "./lib/types/browsertime/index.d.ts",
-        "default": "./lib/browsertime.cjs"
-      }
+      "types": "./lib/types/browsertime/index.d.ts",
+      "default": "./lib/browsertime.mjs"
     },
     "./lighthouse": {
-      "import": {
-        "types": "./lib/types/lighthouse/index.d.ts",
-        "default": "./lib/lighthouse.mjs"
-      },
-      "require": {
-        "types": "./lib/types/lighthouse/index.d.ts",
-        "default": "./lib/lighthouse.cjs"
-      }
+      "types": "./lib/types/lighthouse/index.d.ts",
+      "default": "./lib/lighthouse.mjs"
     }
   },
   "sideEffects": false,
   "engines": {
-    "node": ">= 22.0"
+    "node": ">= 22.12"
   },
   "directories": {
     "lib": "lib"
