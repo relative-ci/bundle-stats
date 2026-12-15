@@ -1,11 +1,9 @@
 import path from 'path';
-import { describe, expect, test, vi } from 'vitest';
+import { describe, expect, test } from 'vitest';
 import MemoryFS from 'memory-fs';
 import webpack4 from 'webpack4';
 
 import config from './app/webpack.config.mjs';
-
-vi.mock('webpack', async () => import('webpack4'));
 
 describe('webpack plugin package', () => {
   test('webpack4', async () => {
