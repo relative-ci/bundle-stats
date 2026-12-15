@@ -18,9 +18,6 @@ updates:
     target-branch: "master"
     open-pull-requests-limit: 25
     groups:
-      babel:
-        patterns:
-          - "@babel/*"
       playwright:
         patterns:
           - "@playwright/*"
