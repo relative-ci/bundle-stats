@@ -19,7 +19,8 @@ export default defineConfig({
     // to the actual file (`lodash/get.js`), so Node's ESM resolver can load them.
     resolveDepSubpath: true,
   },
-  dts: false,
+  // `tsconfig.types.json` enables declaration emit for the plain-JS sources.
+  dts: { tsconfig: './tsconfig.types.json' },
   sourcemap: true,
   hash: false,
   minify: false,
