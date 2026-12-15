@@ -8,7 +8,7 @@ export default defineConfig({
     entryFileNames: '[name].js',
   },
   deps: {
-    alwaysBundle: ['update-notifier', 'yargs'],
+    alwaysBundle: ['update-notifier', 'yargs', 'listr2'],
   },
   dts: false,
   unbundle: false,
