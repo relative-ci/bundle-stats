@@ -1,6 +1,6 @@
 {
   "name": "@bundle-stats/utils",
-  "version": "5.0.0-alpha.1",
+  "version": "5.0.0-alpha.2",
   "description": "BundleStats utils",
   "type": "module",
   "main": "./lib/index.mjs",
@@ -52,8 +52,8 @@
   },
   "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/utils#readme",
   "dependencies": {
-    "@bundle-stats/plugin-webpack-filter": "^5.0.0-alpha.1",
-    "@bundle-stats/plugin-webpack-validate": "^5.0.0-alpha.1",
+    "@bundle-stats/plugin-webpack-filter": "^5.0.0-alpha.2",
+    "@bundle-stats/plugin-webpack-validate": "^5.0.0-alpha.2",
     "serialize-query-params": "2.0.4"
   },
   "devDependencies": {

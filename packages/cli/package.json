@@ -1,6 +1,6 @@
 {
   "name": "bundle-stats",
-  "version": "5.0.0-alpha.1",
+  "version": "5.0.0-alpha.2",
   "description": "In-depth bundle analyzer for webpack(bundle size, assets, modules, packages)",
   "type": "module",
   "bin": {
@@ -54,10 +54,10 @@
   },
   "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/cli#readme",
   "dependencies": {
-    "@bundle-stats/cli-utils": "^5.0.0-alpha.1",
-    "@bundle-stats/plugin-webpack-filter": "^5.0.0-alpha.1",
-    "@bundle-stats/plugin-webpack-validate": "^5.0.0-alpha.1",
-    "@bundle-stats/utils": "^5.0.0-alpha.1",
+    "@bundle-stats/cli-utils": "^5.0.0-alpha.2",
+    "@bundle-stats/plugin-webpack-filter": "^5.0.0-alpha.2",
+    "@bundle-stats/plugin-webpack-validate": "^5.0.0-alpha.2",
+    "@bundle-stats/utils": "^5.0.0-alpha.2",
     "boxen": "^9.0.0",
     "fs-extra": "^11.4.1",
     "listr2": "^12.1.0",
