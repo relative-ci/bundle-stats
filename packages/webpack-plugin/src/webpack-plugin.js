@@ -1,4 +1,3 @@
-import webpack from 'webpack';
 import merge from 'lodash/merge';
 import { generateReports } from '@bundle-stats/cli-utils';
 import validate from '@bundle-stats/plugin-webpack-validate';
@@ -17,8 +16,6 @@ const DEFAULT_OPTIONS = {
 
 const PLUGIN_NAME = 'BundleStats';
 
-const isWebpack5 = parseInt(webpack.version, 10) === 5;
-
 export class BundleStatsWebpackPlugin {
   constructor(options) {
     this.options = options;
@@ -27,7 +24,11 @@ export class BundleStatsWebpackPlugin {
   apply(compiler) {
     const { stats, ...options } = merge({}, DEFAULT_OPTIONS, this.options);
 
-    if (isWebpack5) {
+    // webpack >= 5 (and rspack) expose their API on the compiler instance; use it instead of
+    // importing `webpack`, so the plugin works with the bundler that runs the compilation
+    const { webpack } = compiler;
+
+    if (webpack) {
       compiler.hooks.thisCompilation.tap(PLUGIN_NAME, (compilation) => {
         compilation.hooks.processAssets.tapPromise(
           {
