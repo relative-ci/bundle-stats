@@ -60,7 +60,6 @@
     "@types/lodash": "4.17.27",
     "jest-date-mock": "1.0.10",
     "lodash": "4.18.1",
-    "regenerator-runtime": "0.14.1",
     "rimraf": "6.1.4",
     "tsdown": "0.22.14",
     "typescript": "5.9.3",
