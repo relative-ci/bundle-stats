@@ -15,6 +15,9 @@ export default defineConfig({
     // and cannot detect its named exports. Inline it so the ESM output of this
     // package is loadable by Node directly (not just by bundlers).
     alwaysBundle: ['serialize-query-params'],
+    // Rewrite subpath imports of packages without an `exports` map (eg: `lodash/get`)
+    // to the actual file (`lodash/get.js`), so Node's ESM resolver can load them.
+    resolveDepSubpath: true,
   },
   dts: false,
   sourcemap: true,

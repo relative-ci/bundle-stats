@@ -42,9 +42,9 @@
     "@types/webpack": "5.28.5",
     "regenerator-runtime": "0.14.1",
     "rimraf": "6.1.4",
-    "tsdown": "0.22.14",
+    "tsdown": "0.23.7",
     "typescript": "5.9.3",
-    "vitest": "4.1.11"
+    "vitest": "5.1.2"
   },
   "dependencies": {
     "tslib": "2.9.1"
