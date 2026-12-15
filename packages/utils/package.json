@@ -2,23 +2,24 @@
   "name": "@bundle-stats/utils",
   "version": "5.0.0-alpha.1",
   "description": "BundleStats utils",
+  "type": "module",
   "main": "./lib/index.mjs",
-  "types": "./lib/types/index.d.ts",
+  "types": "./lib/index.d.mts",
   "exports": {
     ".": {
-      "types": "./lib/types/index.d.ts",
+      "types": "./lib/index.d.mts",
       "default": "./lib/index.mjs"
     },
     "./webpack": {
-      "types": "./lib/types/webpack/index.d.ts",
+      "types": "./lib/webpack.d.mts",
       "default": "./lib/webpack.mjs"
     },
     "./browsertime": {
-      "types": "./lib/types/browsertime/index.d.ts",
+      "types": "./lib/browsertime.d.mts",
       "default": "./lib/browsertime.mjs"
     },
     "./lighthouse": {
-      "types": "./lib/types/lighthouse/index.d.ts",
+      "types": "./lib/lighthouse.d.mts",
       "default": "./lib/lighthouse.mjs"
     }
   },
@@ -30,8 +31,7 @@
     "lib": "lib"
   },
   "scripts": {
-    "build": "npm run clean && tsdown && npm run build-types",
-    "build-types": "tsc --project tsconfig.types.json",
+    "build": "npm run clean && tsdown",
     "clean": "rimraf ./lib",
     "lint": "eslint .",
     "test": "TZ=UTC vitest run src"
