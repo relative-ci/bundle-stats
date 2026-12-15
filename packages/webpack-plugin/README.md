@@ -52,13 +52,15 @@ or
 yarn add --dev bundle-stats-webpack-plugin
 ```
 
+> **Note:** bundle-stats-webpack-plugin is published as an ES module and requires Node.js >= 22.12. CommonJS configuration files can still load it with `require()`.
+
 ## Webpack configuration
 
 ```js
-// webpack.config.js
-const { BundleStatsWebpackPlugin } = require('bundle-stats-webpack-plugin');
+// webpack.config.mjs
+import { BundleStatsWebpackPlugin } from 'bundle-stats-webpack-plugin';
 
-module.exports = {
+export default {
   ...,
   plugins: [
     new BundleStatsWebpackPlugin()

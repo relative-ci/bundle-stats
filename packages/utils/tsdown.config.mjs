@@ -8,7 +8,7 @@ export default defineConfig({
     lighthouse: './src/lighthouse/index.js',
   },
   outDir: 'lib',
-  format: ['cjs', 'esm'],
+  format: 'esm',
   deps: {
     // `serialize-query-params` only exposes its ESM build via the bundler-only
     // `module` field, so Node's native ESM resolver falls back to the CJS `main`

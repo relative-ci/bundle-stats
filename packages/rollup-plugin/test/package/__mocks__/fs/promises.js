@@ -1,5 +1,5 @@
-const { vol } = require('memfs');
+import { vol } from 'memfs';
 
-module.exports.mkdir = vol.promises.mkdir;
-module.exports.readFile = vol.promises.readFile;
-module.exports.writeFile = vol.promises.writeFile;
+export const { mkdir, readFile, writeFile } = vol.promises;
+
+export default { mkdir, readFile, writeFile };
