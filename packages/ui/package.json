@@ -44,9 +44,6 @@
   },
   "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/ui#readme",
   "devDependencies": {
-    "@babel/preset-env": "8.1.5",
-    "@babel/preset-react": "8.1.5",
-    "@babel/preset-typescript": "8.1.8",
     "@storybook/addon-vitest": "11.0.7",
     "@storybook/react": "11.0.7",
     "@storybook/react-vite": "11.0.7",
@@ -57,8 +54,6 @@
     "@vitejs/plugin-react": "6.3.1",
     "@vitest/browser": "5.1.2",
     "@vitest/browser-playwright": "5.1.2",
-    "babel-plugin-polyfill-corejs3": "1.0.0",
-    "babel-plugin-require-context-hook": "1.0.0",
     "classnames": "2.5.1",
     "colormap": "2.3.2",
     "cross-env": "10.1.0",
