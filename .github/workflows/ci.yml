@@ -280,8 +280,8 @@ jobs:
 
       - name: Install test dependencies
         run: |
-          npm install --force --legacy-peer-deps
-          npm install --no-save --force --legacy-peer-deps rollup@${{ matrix.rollup }}
+          npm install --force
+          npm install --no-save --force rollup@${{ matrix.rollup }}
         working-directory: packages/rollup-plugin/test/package
 
       - name: Test package
