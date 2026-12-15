@@ -53,6 +53,8 @@ or
 yarn global add bundle-stats
 ```
 
+> **Note:** bundle-stats requires Node.js >= 22.12.
+
 ## Install as dev dependency
 
 ```shell

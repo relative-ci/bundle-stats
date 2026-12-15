@@ -58,14 +58,16 @@ or
 yarn add --dev rollup-plugin-bundle-stats
 ```
 
+> **Note:** rollup-plugin-bundle-stats is published as an ES module and requires Node.js >= 22.12. CommonJS configuration files can still load it with `require()`.
+
 ## Configure
 
 ### Vite
 ```js
-// vite.config.js
-const { bundleStats } = require('rollup-plugin-bundle-stats');
+// vite.config.mjs
+import { bundleStats } from 'rollup-plugin-bundle-stats';
 
-module.exports = {
+export default {
   ...,
   build: {
     rollupOptions: {
@@ -84,10 +86,10 @@ module.exports = {
 
 ### Rollup
 ```js
-// rollup.config.js
-const { bundleStats } = require('rollup-plugin-bundle-stats');
+// rollup.config.mjs
+import { bundleStats } from 'rollup-plugin-bundle-stats';
 
-module.exports = {
+export default {
   ...,
   output: {
     assetFileNames: 'assets/[name].[hash][extname]',

@@ -2,16 +2,20 @@
   "name": "bundle-stats",
   "version": "5.0.0-alpha.1",
   "description": "In-depth bundle analyzer for webpack(bundle size, assets, modules, packages)",
+  "type": "module",
   "bin": {
     "bundle-stats": "bin/index.js"
   },
-  "main": "lib/index.js",
-  "types": "types/index.d.ts",
+  "main": "./lib/index.mjs",
+  "exports": {
+    ".": "./lib/index.mjs",
+    "./package.json": "./package.json"
+  },
   "directories": {
     "lib": "lib"
   },
   "engines": {
-    "node": ">= 22.0"
+    "node": ">= 22.12"
   },
   "scripts": {
     "copy-fixtures": "./scripts/copy-fixtures.sh",
@@ -54,22 +58,22 @@
     "@bundle-stats/plugin-webpack-filter": "^5.0.0-alpha.1",
     "@bundle-stats/plugin-webpack-validate": "^5.0.0-alpha.1",
     "@bundle-stats/utils": "^5.0.0-alpha.1",
+    "boxen": "^9.0.0",
     "core-js": "^3.51.0",
     "fs-extra": "^11.4.1",
-    "lodash": "^4.18.1"
+    "listr2": "^12.1.0",
+    "lodash": "^4.18.1",
+    "update-notifier": "7.3.1",
+    "yargs": "^18.2.1"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@types/fs-extra": "^11.0.0",
     "@types/update-notifier": "6.0.9",
     "@types/yargs": "^17.0.20",
-    "boxen": "^9.0.0",
     "http-server": "14.1.1",
-    "listr2": "^12.1.0",
     "rimraf": "6.1.4",
     "tsdown": "0.23.7",
-    "typescript": "5.9.3",
-    "update-notifier": "7.3.1",
-    "yargs": "^18.2.1"
+    "typescript": "5.9.3"
   }
 }

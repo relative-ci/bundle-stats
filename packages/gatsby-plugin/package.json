@@ -2,9 +2,10 @@
   "name": "gatsby-plugin-bundle-stats",
   "version": "5.0.0-alpha.1",
   "description": "In-depth bundle analyzer for webpack(bundle size, assets, modules)",
+  "type": "module",
   "main": "index.js",
   "engines": {
-    "node": ">= 22.0"
+    "node": ">= 22.12"
   },
   "scripts": {
     "lint": "eslint ."

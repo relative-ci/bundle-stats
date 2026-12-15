@@ -2,20 +2,13 @@
   "name": "bundle-stats-webpack-plugin",
   "version": "5.0.0-alpha.1",
   "description": "In-depth bundle analyzer for webpack(bundle size, assets, modules, packages)",
-  "main": "./lib/index.cjs",
-  "module": "./lib/index.mjs",
+  "main": "./lib/index.mjs",
   "types": "./typings.d.ts",
   "sideEffects": false,
   "exports": {
     ".": {
-      "import": {
-        "types": "./typings.d.ts",
-        "default": "./lib/index.mjs"
-      },
-      "require": {
-        "types": "./typings.d.ts",
-        "default": "./lib/index.cjs"
-      }
+      "types": "./typings.d.ts",
+      "default": "./lib/index.mjs"
     },
     "./package.json": "./package.json"
   },
@@ -23,7 +16,7 @@
     "lib": "lib"
   },
   "engines": {
-    "node": ">= 22.0"
+    "node": ">= 22.12"
   },
   "scripts": {
     "build": "npm run clean && tsdown",

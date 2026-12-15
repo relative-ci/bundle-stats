@@ -1,9 +1,10 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "moduleResolution": "Node",
-    "module": "commonjs",
-    "noEmit": false
+    // Sources are compiled only by tsdown; resolve like a bundler so ESM-only deps
+    // and `import.meta` type-check.
+    "module": "preserve",
+    "moduleResolution": "bundler"
   },
   "include": ["src/**/*"],
   "exclude": ["**/*.test.ts"]
