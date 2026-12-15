@@ -3,17 +3,14 @@
   "version": "5.0.0-alpha.1",
   "description": "UI components for BundleStats projects.",
   "main": "./lib/index.mjs",
-  "module": "./lib/index.mjs",
   "types": "./lib/index.d.mts",
   "sideEffects": [
     "**/*.css"
   ],
   "exports": {
     ".": {
-      "import": {
-        "types": "./lib/index.d.mts",
-        "default": "./lib/index.mjs"
-      }
+      "types": "./lib/index.d.mts",
+      "default": "./lib/index.mjs"
     },
     "./css/variables.css": "./lib/css/variables.css",
     "./css/default.css": "./lib/css/default.css",
