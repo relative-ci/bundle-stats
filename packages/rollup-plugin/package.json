@@ -62,7 +62,6 @@
   },
   "devDependencies": {
     "memfs": "4.80.1",
-    "regenerator-runtime": "0.14.1",
     "rimraf": "6.1.4",
     "rollup": "4.62.5",
     "tsdown": "0.23.7",

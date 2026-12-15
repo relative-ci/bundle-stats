@@ -40,7 +40,6 @@
   "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/plugin-webpack-filter#readme",
   "devDependencies": {
     "@types/webpack": "5.28.5",
-    "regenerator-runtime": "0.14.1",
     "rimraf": "6.1.4",
     "tsdown": "0.23.7",
     "typescript": "5.9.3",
