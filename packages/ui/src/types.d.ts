@@ -6,17 +6,17 @@ export interface SortAction {
   direction: 'asc' | 'desc' | '';
 }
 
-interface FilterFieldData {
+export interface FilterFieldData {
   label: string;
   defaultValue: boolean;
   disabled?: boolean;
 }
 
-interface ChildFilterFieldData extends FilterFieldData {
+export interface ChildFilterFieldData extends FilterFieldData {
   key: string;
 }
 
-type FilterGroupFieldData = {
+export type FilterGroupFieldData = {
   label: string;
   children: Array<ChildFilterFieldData>;
 };
