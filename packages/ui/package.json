@@ -40,7 +40,7 @@
   "devDependencies": {
     "@babel/preset-env": "8.1.5",
     "@babel/preset-react": "8.1.5",
-    "@babel/preset-typescript": "8.1.5",
+    "@babel/preset-typescript": "8.1.8",
     "@storybook/addon-vitest": "11.0.5",
     "@storybook/react": "11.0.5",
     "@storybook/react-vite": "11.0.5",
