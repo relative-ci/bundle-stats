@@ -67,7 +67,7 @@
     "regenerator-runtime": "0.14.1",
     "rimraf": "6.1.6",
     "ts-jest": "29.4.15",
-    "typescript": "5.9.3"
+    "typescript": "7.1.2"
   },
   "peerDependencies": {
     "rolldown": "^1.0.0-beta.0",
