@@ -55,7 +55,7 @@
     "@bundle-stats/plugin-webpack-validate": "^4.23.1",
     "@bundle-stats/utils": "^4.23.1",
     "boxen": "^5.0.0",
-    "core-js": "^3.51.0",
+    "core-js": "^3.52.0",
     "fs-extra": "^11.4.1",
     "listr2": "^5.0.1",
     "lodash": "^4.18.1",
