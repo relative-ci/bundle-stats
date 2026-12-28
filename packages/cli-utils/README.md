@@ -22,7 +22,7 @@ CLI utilities for [bundle-stats](https://github.com/relative-ci/bundle-stats)
 
 ### :first_quarter_moon: [relative-ci/compare](https://compare.relative-ci.com)
 
-Standalone web application to compare Webpack/Lighthouse/Browsertime stats.
+Standalone web application to compare Webpack stats.
 
 [Compare bundle stats](https://compare.relative-ci.com)
 

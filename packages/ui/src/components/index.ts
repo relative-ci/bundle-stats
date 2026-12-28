@@ -1,4 +1,3 @@
-export { BrowsertimeTable } from './browsertime-table';
 export { BundleAssets } from './bundle-assets';
 export { BundleAssetsTotals } from './bundle-assets-totals';
 export { BundlePackages } from './bundle-packages';
@@ -10,7 +9,6 @@ export { InsightIcon } from './insight-icon';
 export { Insights } from './insights';
 export { JobName } from './job-name';
 export { JobsHeader } from './jobs-header';
-export { LighthouseTable } from './lighthouse-table';
 export { Metric } from './metric';
 export { MetricChangeLegend } from './metric-change-legend';
 export type { MetricChangeLegendProps } from './metric-change-legend';

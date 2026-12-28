@@ -4,8 +4,6 @@ export default defineConfig({
   entry: {
     index: './src/index.js',
     webpack: './src/webpack/index.js',
-    browsertime: './src/browsertime/index.js',
-    lighthouse: './src/lighthouse/index.js',
   },
   outDir: 'dist',
   format: 'esm',

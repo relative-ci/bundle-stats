@@ -13,14 +13,6 @@
     "./webpack": {
       "types": "./dist/webpack.d.mts",
       "default": "./dist/webpack.mjs"
-    },
-    "./browsertime": {
-      "types": "./dist/browsertime.d.mts",
-      "default": "./dist/browsertime.mjs"
-    },
-    "./lighthouse": {
-      "types": "./dist/lighthouse.d.mts",
-      "default": "./dist/lighthouse.mjs"
     }
   },
   "sideEffects": false,
