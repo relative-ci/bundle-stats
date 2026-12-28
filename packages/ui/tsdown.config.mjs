@@ -2,7 +2,7 @@ import { defineConfig } from 'tsdown';
 
 export default defineConfig({
   entry: './src/index.js',
-  outDir: 'lib',
+  outDir: 'dist',
   format: ['esm'],
   platform: 'browser',
   target: 'esnext',
@@ -27,7 +27,7 @@ export default defineConfig({
   },
   // `to` is the destination *directory* — the `from` basename is appended to it.
   copy: [
-    { from: 'src/css', to: 'lib' },
-    { from: 'src/assets/icons.svg', to: 'lib/assets' },
+    { from: 'src/css', to: 'dist' },
+    { from: 'src/assets/icons.svg', to: 'dist/assets' },
   ],
 });

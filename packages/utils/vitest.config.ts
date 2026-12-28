@@ -5,6 +5,6 @@ export default defineConfig({
     environment: 'node',
     globals: true,
     include: ['src/**/*.test.ts', 'src/**/__tests__/**/*.[jt]s'],
-    exclude: ['**/node_modules/**', '**/lib/**', '**/__fixtures__/**'],
+    exclude: ['**/node_modules/**', '**/dist/**', '**/__fixtures__/**'],
   },
 });

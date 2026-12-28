@@ -3,7 +3,7 @@
   "compilerOptions": {
     /* dirs */
     "rootDir": "./src",
-    "declarationDir": "./lib/types",
+    "declarationDir": "./dist/types",
     "types": ["node", "vitest/globals", "./typings.d.ts"],
     /* module config */
     "target": "es2020",
@@ -26,5 +26,5 @@
     "noEmit": true
   },
   "include": ["src"],
-  "exclude": ["node_modules", "lib"]
+  "exclude": ["node_modules", "dist"]
 }

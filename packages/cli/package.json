@@ -6,13 +6,13 @@
   "bin": {
     "bundle-stats": "bin/index.js"
   },
-  "main": "./lib/index.mjs",
+  "main": "./dist/index.mjs",
   "exports": {
-    ".": "./lib/index.mjs",
+    ".": "./dist/index.mjs",
     "./package.json": "./package.json"
   },
   "directories": {
-    "lib": "lib"
+    "dist": "dist"
   },
   "engines": {
     "node": ">= 22.12"
@@ -20,9 +20,9 @@
   "scripts": {
     "copy-fixtures": "./scripts/copy-fixtures.sh",
     "build": "npm run clean && npm run copy-fixtures && tsdown",
-    "clean": "rimraf lib",
+    "clean": "rimraf ./dist",
     "lint": "eslint .",
-    "serve-demo": "./bin/index.js --demo && http-server dist",
+    "serve-demo": "mkdir -p artifacts && cd artifacts && ../bin/index.js --demo && http-server dist",
     "test": "echo \"No tests\" && exit 0",
     "test:package": "cd test/package && npm install --force && npm test --",
     "test:e2e": "playwright test"

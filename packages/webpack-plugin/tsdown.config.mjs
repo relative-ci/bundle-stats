@@ -2,7 +2,7 @@ import { defineConfig } from 'tsdown';
 
 export default defineConfig({
   entry: './src/index.js',
-  outDir: 'lib',
+  outDir: 'dist',
   format: 'esm',
   platform: 'node',
   // `typings.d.ts` is hand-written — it uses declaration merging that TypeScript

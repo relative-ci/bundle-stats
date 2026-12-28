@@ -6,7 +6,7 @@
     "module": "ES6",
     "declaration": true,
     "emitDeclarationOnly": true,
-    "declarationDir": "./lib/types",
+    "declarationDir": "./dist/types",
     "noEmit": false
   }
 }

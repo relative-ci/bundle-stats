@@ -1,5 +1,4 @@
 artifacts
-lib
-lib-esm
+dist
 node_modules
 storybook-static
