@@ -1,0 +1,44 @@
+{
+  "$schema": "./node_modules/knip/schema-jsonc.json",
+  // Declarations emitted by the build, already covered by the sources
+  "ignore": ["packages/*/dist/**"],
+  "workspaces": {
+    ".": {
+      "ignoreDependencies": [
+        // Referenced by `overrides` as `$@vitest/browser`, which requires a direct dependency
+        "@vitest/browser",
+        // Loaded by eslint-plugin-import, based on the `import/resolver` settings from eslint.config.mjs
+        "eslint-import-resolver-node",
+        // Run with npx by scripts/local-registry.sh
+        "verdaccio"
+      ]
+    },
+    "packages/gatsby-plugin": {
+      "entry": ["gatsby-node.js"]
+    },
+    "packages/html-templates": {
+      // Alias defined in build/storybook/main.mjs
+      "paths": {
+        "Fixtures/*": ["../../fixtures/*"]
+      }
+    },
+    "packages/ui": {
+      "ignoreDependencies": [
+        // Imported by src/css/default.css, knip does not parse CSS
+        "modern-css-reset",
+        // Alias replacement in vitest.unit.config.ts
+        "identity-obj-proxy"
+      ]
+    },
+    // test/package directories are standalone packages, with their own package.json
+    "packages/rollup-plugin": {
+      "vitest": false
+    },
+    "packages/webpack-plugin": {
+      "vitest": {
+        "config": ["vitest.config.ts"],
+        "entry": ["src/**/*.test.js"]
+      }
+    }
+  }
+}
