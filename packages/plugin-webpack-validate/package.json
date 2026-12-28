@@ -46,7 +46,6 @@
   },
   "dependencies": {
     "lodash": "4.18.1",
-    "superstruct": "2.0.2",
-    "tslib": "2.9.1"
+    "superstruct": "2.0.2"
   }
 }

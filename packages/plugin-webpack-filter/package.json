@@ -44,8 +44,5 @@
     "tsdown": "0.22.14",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
-  },
-  "dependencies": {
-    "tslib": "2.9.1"
   }
 }
