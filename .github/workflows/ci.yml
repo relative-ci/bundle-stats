@@ -32,7 +32,6 @@ jobs:
           retention-days: 1
           # add glob on the first directory to force paths relative to current directory
           path: |
-            packages*/*/lib/**
             packages*/*/dist/**
             packages/cli/__fixtures__/*
 

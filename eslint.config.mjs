@@ -25,11 +25,9 @@ const config = [
       // Root config file (imports ESLint internals not tracked as package deps)
       'eslint.config.mjs',
       // Build outputs
-      'packages/*/lib/**',
-      'packages/*/lib-esm/**',
+      'packages/*/dist/**',
       'packages/*/types/**',
       'packages/*/storybook-static/**',
-      'packages/html-templates/dist/**',
       // Test packages embedded in the repo
       'packages/cli/test/**',
       'packages/webpack-plugin/test/**',

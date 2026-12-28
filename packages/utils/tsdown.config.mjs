@@ -7,7 +7,7 @@ export default defineConfig({
     browsertime: './src/browsertime/index.js',
     lighthouse: './src/lighthouse/index.js',
   },
-  outDir: 'lib',
+  outDir: 'dist',
   format: 'esm',
   deps: {
     // `serialize-query-params` only exposes its ESM build via the bundler-only

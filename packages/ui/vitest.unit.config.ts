@@ -12,6 +12,6 @@ export default defineConfig({
     passWithNoTests: true,
     setupFiles: ['jest-date-mock'],
     include: ['src/**/*.test.{ts,tsx,js,jsx}', 'src/**/__tests__/**/*.{ts,tsx,js,jsx}'],
-    exclude: ['**/node_modules/**', '**/lib/**', '**/*.stories.*'],
+    exclude: ['**/node_modules/**', '**/dist/**', '**/*.stories.*'],
   },
 });

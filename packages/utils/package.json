@@ -3,24 +3,24 @@
   "version": "4.23.1",
   "description": "BundleStats utils",
   "type": "module",
-  "main": "./lib/index.mjs",
-  "types": "./lib/index.d.mts",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "exports": {
     ".": {
-      "types": "./lib/index.d.mts",
-      "default": "./lib/index.mjs"
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
     },
     "./webpack": {
-      "types": "./lib/webpack.d.mts",
-      "default": "./lib/webpack.mjs"
+      "types": "./dist/webpack.d.mts",
+      "default": "./dist/webpack.mjs"
     },
     "./browsertime": {
-      "types": "./lib/browsertime.d.mts",
-      "default": "./lib/browsertime.mjs"
+      "types": "./dist/browsertime.d.mts",
+      "default": "./dist/browsertime.mjs"
     },
     "./lighthouse": {
-      "types": "./lib/lighthouse.d.mts",
-      "default": "./lib/lighthouse.mjs"
+      "types": "./dist/lighthouse.d.mts",
+      "default": "./dist/lighthouse.mjs"
     }
   },
   "sideEffects": false,
@@ -28,11 +28,11 @@
     "node": ">= 22.12"
   },
   "directories": {
-    "lib": "lib"
+    "dist": "dist"
   },
   "scripts": {
     "build": "npm run clean && tsdown",
-    "clean": "rimraf ./lib",
+    "clean": "rimraf ./dist",
     "lint": "eslint .",
     "test": "TZ=UTC vitest run src"
   },

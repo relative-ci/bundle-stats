@@ -2,23 +2,23 @@
   "name": "@bundle-stats/ui",
   "version": "4.23.1",
   "description": "UI components for BundleStats projects.",
-  "main": "./lib/index.mjs",
-  "types": "./lib/index.d.mts",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "sideEffects": [
     "**/*.css"
   ],
   "exports": {
     ".": {
-      "types": "./lib/index.d.mts",
-      "default": "./lib/index.mjs"
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
     },
-    "./css/variables.css": "./lib/css/variables.css",
-    "./css/default.css": "./lib/css/default.css",
-    "./assets/icons.svg": "./lib/assets/icons.svg"
+    "./css/variables.css": "./dist/css/variables.css",
+    "./css/default.css": "./dist/css/default.css",
+    "./assets/icons.svg": "./dist/assets/icons.svg"
   },
   "scripts": {
     "build": "npm run clean && tsdown",
-    "clean": "rimraf ./lib",
+    "clean": "rimraf ./dist",
     "build-storybook": "storybook build -c ./build/storybook",
     "generate-chart-colors": "node scripts/generate-chart-colors.js",
     "generate-svg-sprite": "npx svg-sprite -s --si --no-svg-namespace-classnames src/assets/icons/*.svg && mv symbol/svg/sprite.css.svg src/assets/icons.svg",

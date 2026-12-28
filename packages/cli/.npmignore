@@ -8,6 +8,7 @@ __fixtures__
 CHANGELOG.md
 jest.config.js
 jsconfig.js
+artifacts
 src
 test
 scripts

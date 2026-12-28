@@ -8,7 +8,7 @@ Common utilities for [bundle-stats](https://github.com/relative-ci/bundle-stats)
 
 ```js
 import { createJobs, createReport } from '@bundle-stats/utils';
-import * as webpack from '@bundle-stats/utils/lib/webpack';
+import * as webpack from '@bundle-stats/utils/webpack';
 
 // Get webpack stats data
 const WEBPACK_STATS_CURRENT = {/* ... */};

@@ -8,7 +8,7 @@ Thumbs.db
 *.log
 yarn.lock
 dist
-lib
+artifacts
 types
 screenshots
 __fixtures__

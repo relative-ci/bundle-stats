@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsdown';
 
 export default defineConfig({
-  outDir: 'lib',
+  outDir: 'dist',
   entry: './src/index.ts',
   format: 'esm',
   deps: {
