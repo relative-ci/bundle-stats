@@ -60,7 +60,7 @@ export const metrics: WebpackMetrics = {
     description: 'Total number of modules included into more than one chunk',
     url: 'https://relative-ci.com/documentation/metrics-and-data#modules-1',
     type: MetricTypes.Numeric,
-    biggerIsBetter: false,
+    biggerIsBetter: null,
   },
   [Metric.DUPLICATE_CODE]: {
     label: 'Duplicate Code',
