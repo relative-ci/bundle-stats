@@ -3,8 +3,8 @@
   "compilerOptions": {
     // The root config sets `removeComments: true`; keep them here so the JSDoc on
     // the public `Plugin`/`OutputOptions` types survives into the published .d.ts.
-    "removeComments": false
+    "removeComments": false,
   },
   "include": ["src/**/*"],
-  "exclude": ["**/*.test.ts"]
+  "exclude": ["**/*.test.ts"],
 }

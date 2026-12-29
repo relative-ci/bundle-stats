@@ -6,8 +6,6 @@
     "declarationDir": "./dist/types",
     "types": ["node", "vitest/globals"],
     /* module config */
-    "target": "es2020",
-    "lib": ["es2020", "es2022.error"],
     "resolveJsonModule": true,
     "esModuleInterop": true,
     /* behaviour options */
