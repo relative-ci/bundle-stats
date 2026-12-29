@@ -17,6 +17,8 @@ updates:
       time: "02:00"
     target-branch: "master"
     open-pull-requests-limit: 25
+    # Keep ranges that already allow the new release (eg: peerDependencies)
+    versioning-strategy: increase-if-necessary
     groups:
       playwright:
         patterns:

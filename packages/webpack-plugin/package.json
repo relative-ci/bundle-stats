@@ -67,7 +67,7 @@
     "webpack": "^5.113.0"
   },
   "peerDependencies": {
-    "@rspack/core": "0.x || 1.x",
+    "@rspack/core": "0.x || 1.x || 2.x",
     "webpack": "^4.0.0 || ^5.0.0"
   },
   "peerDependenciesMeta": {
