@@ -64,7 +64,7 @@ jobs:
       matrix:
         node: ["26", "24", "22"]
         os: [ubuntu-latest, windows-latest]
-        rollup: ["3", "4"]
+        rollup: ["3", "4", "5"]
         exclude:
           - os: windows-latest
             node: 24
@@ -73,6 +73,10 @@ jobs:
           - rollup: 3
             node: 24
           - rollup: 3
+            node: 22
+          - rollup: 4
+            node: 24
+          - rollup: 4
             node: 22
 
     steps:
