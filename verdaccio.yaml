@@ -1,4 +1,11 @@
 storage: .verdaccio-storage
+# Use JWT so that the placeholder token set by scripts/local-registry.sh is
+# handled as an anonymous user. The default (legacy) mode responds with 401.
+security:
+  api:
+    jwt:
+      sign:
+        expiresIn: 1d
 packages:
   'bundle-stats':
     access: $all

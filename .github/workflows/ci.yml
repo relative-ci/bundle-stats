@@ -181,7 +181,8 @@ jobs:
           name: local-registry
 
       - name: Install dependencies
-        run: npm install -g verdaccio@v5 wait-on@9
+        # verdaccio v7 requires Node.js >= 24
+        run: npm install -g verdaccio@${{ matrix.node == 22 && '6' || '7' }} wait-on@9
 
       - name: Run local npm registry
         shell: bash
@@ -239,7 +240,8 @@ jobs:
           name: local-registry
 
       - name: Install verdaccio
-        run: npm install -g verdaccio@v5 wait-on@9
+        # verdaccio v7 requires Node.js >= 24
+        run: npm install -g verdaccio@${{ matrix.node == 22 && '6' || '7' }} wait-on@9
 
       - name: Run local npm registry
         shell: bash
@@ -293,7 +295,8 @@ jobs:
           name: local-registry
 
       - name: Install verdaccio
-        run: npm install -g verdaccio@v5 wait-on@9
+        # verdaccio v7 requires Node.js >= 24
+        run: npm install -g verdaccio@${{ matrix.node == 22 && '6' || '7' }} wait-on@9
 
       - name: Run local npm registry
         shell: bash
