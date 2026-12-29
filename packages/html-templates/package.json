@@ -57,7 +57,7 @@
     "rollup-plugin-webpack-stats": "4.0.2",
     "storybook": "11.0.7",
     "vite": "8.4.6",
-    "vite-plugin-singlefile": "2.3.3",
+    "vite-plugin-singlefile": "2.3.4",
     "vite-plugin-svgr": "5.2.0",
     "vitest": "5.1.2"
   }
