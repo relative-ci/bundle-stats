@@ -1,6 +1,6 @@
 {
   "name": "@bundle-stats/plugin-webpack-validate",
-  "version": "5.0.0-beta.0",
+  "version": "5.0.0-beta.1",
   "description": "BundleStats webpack validate plugin",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",

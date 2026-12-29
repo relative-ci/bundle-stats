@@ -1,6 +1,6 @@
 {
   "name": "@bundle-stats/html-templates",
-  "version": "5.0.0-beta.0",
+  "version": "5.0.0-beta.1",
   "description": "HTML templates for report generation.",
   "type": "module",
   "main": "./index.js",
@@ -36,8 +36,8 @@
   },
   "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/html-templates#readme",
   "devDependencies": {
-    "@bundle-stats/ui": "^5.0.0-beta.0",
-    "@bundle-stats/utils": "^5.0.0-beta.0",
+    "@bundle-stats/ui": "^5.0.0-beta.1",
+    "@bundle-stats/utils": "^5.0.0-beta.1",
     "@storybook/addon-vitest": "11.1.1",
     "@storybook/react-vite": "11.1.1",
     "@vitest/browser": "5.1.2",
