@@ -21,14 +21,10 @@ describe('extract', () => {
   });
 
   test('should extract rollup stats with excluded assets', () => {
-    expect(
-      extract(deepFreeze(fixtures), { excludeAssets: /vendors/ })
-    ).toMatchSnapshot();
+    expect(extract(deepFreeze(fixtures), { excludeAssets: /vendors/ })).toMatchSnapshot();
   });
 
   test('should extract rollup stats with excluded modules', () => {
-    expect(
-      extract(deepFreeze(fixtures), { excludeModules: /utils.js/ })
-    ).toMatchSnapshot();
+    expect(extract(deepFreeze(fixtures), { excludeModules: /utils.js/ })).toMatchSnapshot();
   });
 });

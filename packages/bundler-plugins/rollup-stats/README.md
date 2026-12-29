@@ -4,7 +4,7 @@
 [![npm](https://img.shields.io/npm/dm/rollup-plugin-stats)](https://www.npmjs.com/package/rollup-plugin-stats)
 ![](https://img.shields.io/node/v/rollup-plugin-stats.svg)
 [![Socket Badge](https://socket.dev/api/badge/npm/package/rollup-plugin-stats)](https://socket.dev/npm/package/rollup-plugin-stats)
-[![ci](https://github.com/relative-ci/rollup-plugin-stats/actions/workflows/ci.yml/badge.svg)](https://github.com/relative-ci/rollup-plugin-stats/actions/workflows/ci.yml)
+[![ci](https://github.com/relative-ci/bundle-stats/actions/workflows/ci.yml/badge.svg)](https://github.com/relative-ci/bundle-stats/actions/workflows/ci.yml)
 
 [![Vite compatibility](https://registry.vite.dev/api/badges?package=rollup-plugin-stats&tool=vite)](https://npmx.dev/package/rollup-plugin-stats)
 [![Rolldown compatibility](https://registry.vite.dev/api/badges?package=rollup-plugin-stats&tool=rolldown)](https://npmx.dev/package/rollup-plugin-stats)
@@ -103,26 +103,6 @@ export default defineConfig({
   - `map` - output chunk map property (default: `false`)
   - `excludeAssets` - exclude matching assets: `string | RegExp | ((filepath: string) => boolean) | Array<string | RegExp | ((filepath: string) => boolean)>`
   - `excludeModules` - exclude matching modules: `string | RegExp | ((filepath: string) => boolean) | Array<string | RegExp | ((filepath: string) => boolean)>`
-
-## Development setup
-
-### Use the project node version
-
-```shell
-nvm use
-```
-
-### Install dependencies
-
-```shell
-npm install
-```
-
-### Prepare
-
-```shell
-npm run prepare
-```
 
 ## Related projects
 

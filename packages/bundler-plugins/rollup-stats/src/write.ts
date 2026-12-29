@@ -8,12 +8,13 @@ export type RollupStatsWriteResponse = {
 
 export type RollupStatsWrite = (
   filepath: string,
-  stats: Record<string, unknown>
+  stats: Record<string, unknown>,
 ) => RollupStatsWriteResponse;
 
-export async function rollupStatsWrite<
-  T extends Record<string, unknown> = Record<string, unknown>,
->(filepath: string, stats: T): Promise<RollupStatsWriteResponse> {
+export async function rollupStatsWrite<T extends Record<string, unknown> = Record<string, unknown>>(
+  filepath: string,
+  stats: T,
+): Promise<RollupStatsWriteResponse> {
   const content = JSON.stringify(stats, null, 2);
 
   // Create base directory if it does not exist

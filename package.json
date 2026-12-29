@@ -1,6 +1,7 @@
 {
   "name": "bundle-stats-workspaces",
   "workspaces": [
+    "packages/bundler-plugins/rollup-stats",
     "packages/cli",
     "packages/cli-utils",
     "packages/gatsby-plugin",

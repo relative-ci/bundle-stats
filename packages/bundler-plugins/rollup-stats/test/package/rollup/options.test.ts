@@ -19,10 +19,7 @@ describe('package - rollup options', () => {
     const bundle = await rollup(config);
     await bundle.generate(config.output);
 
-    const actual = await fs.readFile(
-      path.join(config.output.dir, 'stats.json'),
-      'utf8'
-    );
+    const actual = await fs.readFile(path.join(config.output.dir, 'stats.json'), 'utf8');
     const stats = JSON.parse(actual);
     expect(stats['index.js']).toMatchObject({
       fileName: 'index.js',
@@ -35,7 +32,7 @@ describe('package - rollup options', () => {
 
     const actual = await fs.readFile(
       path.join(dynamicOptions.output.dir, 'stats.cjs.json'),
-      'utf8'
+      'utf8',
     );
     const stats = JSON.parse(actual);
     expect(stats['index.js']).toMatchObject({
@@ -49,7 +46,7 @@ describe('package - rollup options', () => {
 
     const actual = await fs.readFile(
       path.join(relativeFileNameConfig.output.dir, '../artifacts/stats.json'),
-      'utf8'
+      'utf8',
     );
     const stats = JSON.parse(actual);
 

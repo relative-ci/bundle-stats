@@ -22,6 +22,10 @@ packages:
   'rollup-plugin-bundle-stats':
     access: $all
     publish: $anonymous
+  # No proxy, to make sure that the tests install the local build
+  'rollup-plugin-stats':
+    access: $all
+    publish: $anonymous
   '@bundle-stats/*':
     access: $all
     publish: $anonymous

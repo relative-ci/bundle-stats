@@ -4,12 +4,14 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "vitest"
+    "test": "vitest run"
   },
   "keywords": [],
   "license": "ISC",
   "devDependencies": {
+    "memfs": "4.80.1",
     "rolldown": "^1.0.0-rc.15",
-    "rollup-plugin-stats": "*"
+    "rollup-plugin-stats": "*",
+    "vitest": "^5.1.2"
   }
 }

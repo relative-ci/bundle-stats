@@ -88,3 +88,9 @@ Webpack plugin to generate bundle stats report for webpack/rspack.
 [![npm](https://img.shields.io/npm/v/rollup-plugin-bundle-stats)](https://www.npmjs.com/package/rollup-plugin-bundle-stats) [![npm](https://img.shields.io/npm/dm/rollup-plugin-bundle-stats)](https://www.npmjs.com/package/rollup-plugin-bundle-stats)
 
 Rollup plugin to generate bundle stats report for vite/rolldown/rollup.
+
+### [`rollup-plugin-stats`](https://github.com/relative-ci/bundle-stats/tree/master/packages/bundler-plugins/rollup-stats)
+
+[![npm](https://img.shields.io/npm/v/rollup-plugin-stats)](https://www.npmjs.com/package/rollup-plugin-stats) [![npm](https://img.shields.io/npm/dm/rollup-plugin-stats)](https://www.npmjs.com/package/rollup-plugin-stats)
+
+Vite/Rolldown/Rollup plugin to generate bundle stats JSON file.

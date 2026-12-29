@@ -26,12 +26,14 @@ const config = [
       'eslint.config.mjs',
       // Build outputs
       'packages/*/dist/**',
+      'packages/bundler-plugins/*/dist/**',
       'packages/*/types/**',
       'packages/*/storybook-static/**',
       // Test packages embedded in the repo
       'packages/cli/test/**',
       'packages/webpack-plugin/test/**',
       'packages/rollup-plugin/test/**',
+      'packages/bundler-plugins/*/test/package/**',
     ],
   },
 
@@ -188,9 +190,10 @@ const config = [
     },
   },
 
-  // Per-package: plugin-webpack-filter, plugin-webpack-validate, rollup-plugin
+  // Per-package: bundler-plugins, plugin-webpack-filter, plugin-webpack-validate, rollup-plugin
   {
     files: [
+      'packages/bundler-plugins/**',
       'packages/plugin-webpack-filter/**',
       'packages/plugin-webpack-validate/**',
       'packages/rollup-plugin/**',

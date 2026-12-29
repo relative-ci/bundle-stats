@@ -1,32 +1,10 @@
 {
+  "extends": "../../../tsconfig.json",
   "compilerOptions": {
-    /* dirs */
-    "rootDir": "./src",
-    "outDir": "./dist",
-    "declarationDir": "./dist/types",
-    "types": ["node"],
-    /* target config for node 22 */
-    "target": "ES2023",
-    "lib": ["ES2023"],
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
-    "esModuleInterop": true,
-    /* behaviour options */
-    "strict": true,
-    "allowJs": true,
-    "allowSyntheticDefaultImports": true,
-    "noFallthroughCasesInSwitch": true,
-    "declaration": true,
-    "sourceMap": true,
-    "noImplicitReturns": true,
-    "noImplicitOverride": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-    "noEmit": true,
-    "declarationMap": true
+    // The root config sets `removeComments: true`; keep them here so the JSDoc on
+    // the public types survives into the published .d.ts.
+    "removeComments": false,
+    "types": ["node"]
   },
-  "include": ["src"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["src/**/*"]
 }

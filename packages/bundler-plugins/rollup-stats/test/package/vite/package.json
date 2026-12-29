@@ -7,12 +7,15 @@
     "build-cjs": "vite build -c case-config.js",
     "build-esm": "vite build -c case-config.mjs",
     "build-ts": "vite build -c case-config.ts",
-    "test": "vitest"
+    "test": "vitest run"
   },
   "keywords": [],
   "license": "ISC",
   "devDependencies": {
     "cross-env": "^7.0.3",
-    "rollup-plugin-stats": "*"
+    "memfs": "4.80.1",
+    "rollup-plugin-stats": "*",
+    "vite": "*",
+    "vitest": "^5.1.2"
   }
 }

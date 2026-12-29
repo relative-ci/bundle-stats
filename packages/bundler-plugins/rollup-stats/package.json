@@ -1,15 +1,15 @@
 {
   "name": "rollup-plugin-stats",
   "description": "Vite/Rolldown/Rollup plugin to generate bundle stats JSON file",
-  "version": "3.0.3",
+  "version": "5.0.0-beta.0",
   "license": "MIT",
   "private": false,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/relative-ci/rollup-plugin-stats.git"
+    "url": "git+https://github.com/relative-ci/bundle-stats.git"
   },
   "bugs": {
-    "url": "https://github.com/relative-ci/rollup-plugin-stats/issues"
+    "url": "https://github.com/relative-ci/bundle-stats/issues"
   },
   "author": {
     "name": "Viorel Cojocaru",
@@ -57,39 +57,22 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "npm run clean && npm run type-check && tsdown",
+    "build": "npm run clean && tsdown",
     "clean": "rimraf ./dist",
+    "lint": "eslint .",
     "type-check": "tsc",
-    "lint": "eslint",
-    "format": "prettier --write .",
-    "test:unit": "vitest test/unit",
-    "test:package": "npm run test:package:rolldown && npm run test:package:rollup && npm run test:package:vite",
+    "test": "vitest run test/unit",
     "test:package:rolldown": "cd test/package/rolldown && npm run test",
     "test:package:rollup": "cd test/package/rollup && npm run test",
-    "test:package:vite": "cd test/package/vite && npm run test",
-    "bump": "./scripts/bump.sh",
-    "release": "./scripts/release.sh",
-    "prepare": "husky"
+    "test:package:vite": "cd test/package/vite && npm run test"
   },
   "devDependencies": {
-    "@eslint/js": "10.0.1",
-    "@release-it/conventional-changelog": "12.0.2",
     "@types/deep-freeze-strict": "1.1.2",
     "@types/node": "26.6.11",
     "deep-freeze-strict": "1.1.1",
-    "eslint": "10.16.0",
-    "eslint-config-prettier": "10.1.9",
-    "globals": "17.14.0",
-    "husky": "9.1.7",
-    "lint-staged": "17.6.3",
-    "memfs": "4.80.1",
-    "prettier": "3.10.1",
-    "release-it": "21.1.3",
-    "rimraf": "6.1.4",
-    "tsdown": "0.23.7",
+    "rimraf": "6.1.6",
+    "tsdown": "0.23.13",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0",
-    "vite": "8.4.0",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
@@ -107,5 +90,6 @@
     "rollup": {
       "optional": true
     }
-  }
+  },
+  "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/bundler-plugins/rollup-stats#readme"
 }
