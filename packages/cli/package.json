@@ -72,7 +72,7 @@
     "@types/yargs": "^17.0.20",
     "http-server": "14.1.1",
     "rimraf": "6.1.6",
-    "tsdown": "0.23.13",
+    "tsdown": "^0.23.13",
     "typescript": "5.9.3"
   }
 }
