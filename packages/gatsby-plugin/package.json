@@ -40,5 +40,8 @@
   "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/gatsby-plugin#readme",
   "dependencies": {
     "bundle-stats-webpack-plugin": "^5.0.0-beta.0"
+  },
+  "peerDependencies": {
+    "gatsby": "^4.0.0 || ^5.0.0"
   }
 }

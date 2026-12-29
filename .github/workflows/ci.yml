@@ -286,7 +286,7 @@ jobs:
       matrix:
         os: [ubuntu-latest]
         node: [26, 24, 22]
-        rollup: [3, 4]
+        rollup: [3, 4, 5]
         exclude:
           - rollup: 3
             node: 26
