@@ -22,6 +22,7 @@
     "build": "npm run clean && npm run copy-fixtures && tsdown",
     "clean": "rimraf ./dist",
     "lint": "eslint .",
+    "type-check": "tsc",
     "serve-demo": "mkdir -p artifacts && cd artifacts && ../bin/index.js --demo && http-server dist",
     "test": "echo \"No tests\" && exit 0",
     "test:package": "cd test/package && npm install --force && npm test --",

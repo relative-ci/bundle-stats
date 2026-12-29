@@ -1,6 +1,10 @@
 {
-  "extends": "@tsconfig/node14/tsconfig.json",
+  "extends": "@tsconfig/node26/tsconfig.json",
   "compilerOptions": {
+    // Sources are compiled only by tsdown; resolve like a bundler so extensionless
+    // relative imports, `exports` subpaths and ESM-only deps type-check.
+    "module": "preserve",
+    "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
     "noImplicitAny": true,
     "removeComments": true,
@@ -9,7 +13,6 @@
     "strict": true,
     "allowJs": true,
     "sourceMap": true,
-    "lib": ["ES2019.Array"],
     "noEmit": true
   }
 }

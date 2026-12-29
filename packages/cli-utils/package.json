@@ -20,6 +20,7 @@
     "build": "npm run clean && tsdown",
     "clean": "rimraf ./dist",
     "lint": "eslint .",
+    "type-check": "tsc",
     "test": "vitest run"
   },
   "keywords": [],
