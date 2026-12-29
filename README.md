@@ -49,7 +49,7 @@
 
 ### :first_quarter_moon: [relative-ci/compare](https://compare.relative-ci.com)
 
-Standalone web application to compare Webpack/Lighthouse/Browsertime stats.
+Standalone web application to compare Webpack stats.
 
 [Compare bundle stats](https://compare.relative-ci.com)
 

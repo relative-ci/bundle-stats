@@ -1,5 +1,11 @@
 {
   "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    // Sources are compiled only by tsdown; resolve like a bundler so ESM-only deps
+    // (stream-json, stream-chain) and their `exports` subpaths type-check.
+    "module": "preserve",
+    "moduleResolution": "bundler"
+  },
   "include": ["src/**/*"],
   "exclude": ["**/*.test.ts"]
 }

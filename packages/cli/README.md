@@ -53,6 +53,8 @@ or
 yarn global add bundle-stats
 ```
 
+> **Note:** bundle-stats requires Node.js >= 22.12.
+
 ## Install as dev dependency
 
 ```shell
@@ -240,7 +242,7 @@ The option can be disabled using `--no-compare` option.
 
 ### :first_quarter_moon: [relative-ci/compare](https://compare.relative-ci.com)
 
-Standalone web application to compare Webpack/Lighthouse/Browsertime stats.
+Standalone web application to compare Webpack stats.
 
 [Compare bundle stats](https://compare.relative-ci.com)
 

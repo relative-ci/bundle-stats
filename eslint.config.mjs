@@ -4,7 +4,6 @@ import js from '@eslint/js';
 import globals from 'globals';
 import tsPlugin from '@typescript-eslint/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';
-import pluginJest from 'eslint-plugin-jest';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -26,11 +25,9 @@ const config = [
       // Root config file (imports ESLint internals not tracked as package deps)
       'eslint.config.mjs',
       // Build outputs
-      'packages/*/lib/**',
-      'packages/*/lib-esm/**',
+      'packages/*/dist/**',
       'packages/*/types/**',
       'packages/*/storybook-static/**',
-      'packages/html-templates/dist/**',
       // Test packages embedded in the repo
       'packages/cli/test/**',
       'packages/webpack-plugin/test/**',
@@ -44,14 +41,11 @@ const config = [
   // Common configuration for all JS/JSX/TS/TSX files
   {
     files: ['**/*.{js,mjs,jsx,ts,tsx}'],
-    plugins: {
-      jest: pluginJest,
-    },
     languageOptions: {
       globals: {
         ...globals.node,
         ...globals.browser,
-        ...pluginJest.environments.globals.globals,
+        ...globals.vitest,
       },
     },
     settings: {

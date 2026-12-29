@@ -8,7 +8,5 @@ Thumbs.db
 *.log
 yarn.lock
 artifacts
-lib
-lib-esm
+dist
 storybook-static
-types

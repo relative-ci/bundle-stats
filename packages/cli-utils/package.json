@@ -2,24 +2,25 @@
   "name": "@bundle-stats/cli-utils",
   "version": "4.23.1",
   "description": "BundleStats CLI utilities",
-  "main": "lib/index.js",
-  "module": "lib-esm/index.js",
-  "types": "types/index.d.ts",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    }
+  },
   "directories": {
-    "lib": "lib"
+    "dist": "dist"
   },
   "engines": {
-    "node": ">= 14.0"
+    "node": ">= 22.12"
   },
   "scripts": {
-    "build": "npm run clean && npm run build-lib && npm run build-esm",
-    "build-lib": "npm run clean-lib && tsc --rootDir ./src --project tsconfig.lib.json --outDir ./lib",
-    "build-esm": "npm run clean-esm && tsc --rootDir ./src --project tsconfig.esm.json --outDir ./lib-esm",
-    "clean": "npm run clean-lib && npm run clean-esm",
-    "clean-lib": "rimraf lib",
-    "clean-esm": "rimraf lib-esm types",
+    "build": "npm run clean && tsdown",
+    "clean": "rimraf ./dist",
     "lint": "eslint .",
-    "test": "jest --passWithNoTests src"
+    "test": "vitest run"
   },
   "keywords": [],
   "author": {
@@ -40,21 +41,17 @@
     "@bundle-stats/html-templates": "^4.23.1",
     "@bundle-stats/plugin-webpack-filter": "^4.23.1",
     "@bundle-stats/utils": "^4.23.1",
-    "find-cache-dir": "^3.1.0",
+    "find-cache-directory": "^6.0.0",
     "lodash": "^4.18.1",
-    "stream-chain": "^3.6.3",
-    "stream-json": "^1.8.0"
+    "stream-chain": "^4.4.2",
+    "stream-json": "^3.9.0"
   },
   "devDependencies": {
-    "@types/find-cache-dir": "^3.2.1",
     "@types/lodash": "4.17.28",
-    "@types/stream-chain": "^2.0.1",
-    "@types/stream-json": "^1.7.3",
-    "jest": "^30.5.0",
-    "jest-cli": "30.5.2",
     "memfs": "4.80.1",
     "rimraf": "6.1.6",
-    "ts-jest": "29.4.16",
-    "typescript": "5.9.3"
+    "tsdown": "0.22.14",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
   }
 }

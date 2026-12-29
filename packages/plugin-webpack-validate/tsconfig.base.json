@@ -3,8 +3,8 @@
   "compilerOptions": {
     /* dirs */
     "rootDir": "./src",
-    "declarationDir": "./lib/types",
-    "types": ["node", "jest", "./typings.d.ts"],
+    "declarationDir": "./dist/types",
+    "types": ["node", "vitest/globals", "./typings.d.ts"],
     /* module config */
     "target": "es2020",
     "lib": ["es2020", "es2022.error"],
@@ -26,5 +26,5 @@
     "noEmit": true
   },
   "include": ["src"],
-  "exclude": ["node_modules", "lib"]
+  "exclude": ["node_modules", "dist"]
 }

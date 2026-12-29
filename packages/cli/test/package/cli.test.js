@@ -1,9 +1,11 @@
-const os = require('os');
-const path = require('path');
-const util = require('util');
-const fs = require('fs/promises');
+import os from 'os';
+import path from 'path';
+import util from 'util';
+import fs from 'fs/promises';
+import childProcess from 'child_process';
+import { afterEach, describe, expect, test } from 'vitest';
 
-const exec = util.promisify(require('child_process').exec);
+const exec = util.promisify(childProcess.exec);
 
 describe('CLI', () => {
   afterEach(() => fs.rm('dist', { recursive: true, force: true }));
@@ -17,7 +19,7 @@ describe('CLI', () => {
     const htmlReport = await fs.readFile('dist/bundle-stats.html');
     expect(htmlReport).toBeTruthy();
 
-    expect(stdout).toContain('[SUCCESS] Save reports');
+    expect(stdout).toContain('✔ Save reports');
   });
 
   test('should generate single report', async () => {
@@ -26,7 +28,7 @@ describe('CLI', () => {
     const htmlReport = await fs.readFile('dist/bundle-stats.html', 'utf8');
     expect(htmlReport).toContain('Bundle Size — 2MiB (+100%). - BundleStats');
 
-    expect(stdout).toContain('[SUCCESS] Save reports');
+    expect(stdout).toContain('✔ Save reports');
   });
 
   test('should generate compared report', async () => {
@@ -37,7 +39,7 @@ describe('CLI', () => {
     const htmlReport = await fs.readFile('dist/bundle-stats.html', 'utf8');
     expect(htmlReport).toContain('Bundle Size — 2MiB (-3.11%). - BundleStats');
 
-    expect(stdout).toContain('[SUCCESS] Save reports');
+    expect(stdout).toContain('✔ Save reports');
   });
 
   describe('out-dir', () => {
@@ -58,7 +60,7 @@ describe('CLI', () => {
       const htmlReport = await fs.readFile('custom-outdir/bundle-stats.html', 'utf8');
       expect(htmlReport).toContain('Bundle Size — 2MiB (-3.11%). - BundleStats');
 
-      expect(stdout).toContain('[SUCCESS] Save reports');
+      expect(stdout).toContain('✔ Save reports');
     });
 
     test('should generate report in a custom absolute directory', async () => {
@@ -69,7 +71,7 @@ describe('CLI', () => {
       const htmlReport = await fs.readFile(path.join(absoluteOutDir, 'bundle-stats.html'), 'utf8');
       expect(htmlReport).toContain('Bundle Size — 2MiB (-3.11%). - BundleStats');
 
-      expect(stdout).toContain('[SUCCESS] Save reports');
+      expect(stdout).toContain('✔ Save reports');
     });
   });
 
@@ -101,7 +103,7 @@ describe('CLI', () => {
       const htmlReport = await fs.readFile('dist/bundle-stats.html', 'utf8');
       expect(htmlReport).toContain('Bundle Size — 2MiB (+100%). - BundleStats');
 
-      expect(stdout).toContain('[SUCCESS] Save reports');
+      expect(stdout).toContain('✔ Save reports');
     });
 
     test('should generate report with default baseline', async () => {
@@ -116,8 +118,8 @@ describe('CLI', () => {
       const htmlReport = await fs.readFile('dist/bundle-stats.html', 'utf8');
       expect(htmlReport).toContain('Bundle Size — 2MiB (-3.11%). - BundleStats');
 
-      expect(stdout).toContain(`[SUCCESS] Write baseline data (${baselineDefaultFilepath})`);
-      expect(stdout).toContain('[SUCCESS] Save reports');
+      expect(stdout).toContain(`✔ Write baseline data (${baselineDefaultFilepath})`);
+      expect(stdout).toContain('✔ Save reports');
     });
 
     test('should generate report with custom relative baseline filepath', async () => {
@@ -138,8 +140,8 @@ describe('CLI', () => {
       const htmlReport = await fs.readFile('dist/bundle-stats.html', 'utf8');
       expect(htmlReport).toContain('Bundle Size — 2MiB (-3.11%). - BundleStats');
 
-      expect(stdout).toContain(`[SUCCESS] Write baseline data (${baselineCustomRelativeFilepath})`);
-      expect(stdout).toContain('[SUCCESS] Save reports');
+      expect(stdout).toContain(`✔ Write baseline data (${baselineCustomRelativeFilepath})`);
+      expect(stdout).toContain('✔ Save reports');
 
       await fs.rm(baselineCustomRelativeDirectory, { recursive: true, force: true });
     });
@@ -159,8 +161,8 @@ describe('CLI', () => {
       const htmlReport = await fs.readFile('dist/bundle-stats.html', 'utf8');
       expect(htmlReport).toContain('Bundle Size — 2MiB (-3.11%). - BundleStats');
 
-      expect(stdout).toMatch(/\[SUCCESS\] Write baseline data \(.*custom-baseline\.json\)/);
-      expect(stdout).toContain('[SUCCESS] Save reports');
+      expect(stdout).toMatch(/✔ Write baseline data \(.*custom-baseline\.json\)/);
+      expect(stdout).toContain('✔ Save reports');
     });
   });
 });

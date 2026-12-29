@@ -10,8 +10,6 @@ import {
 } from '../constants';
 import { METRIC_TYPE_CONFIGS } from '../config';
 import { metrics as webpackMetricTypes } from '../webpack/metrics';
-import { metrics as lighthouseMetricTypes } from '../lighthouse/metrics';
-import { metrics as browsertimeMeticTypes } from '../browsertime/metrics';
 import { formatPercentage } from './format';
 import { formatDelta, getDelta, getDeltaType } from './delta';
 
@@ -39,8 +37,6 @@ export function createGetMetricType(metrics: Record<string, unknown>) {
 export function getGlobalMetricType(key: string, type?: MetricTypes): Metric {
   const getMetricType = createGetMetricType({
     webpack: webpackMetricTypes,
-    lighthouse: lighthouseMetricTypes,
-    browsertime: browsertimeMeticTypes,
   });
 
   return getMetricType(key, type);

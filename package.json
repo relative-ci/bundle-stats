@@ -16,10 +16,9 @@
   "private": true,
   "description": "Analyze webpack stats(bundle size, assets, modules, packages) and compare the results between different builds.",
   "engines": {
-    "node": ">= 14.0"
+    "node": ">= 22.12"
   },
   "devDependencies": {
-    "@babel/core": "8.1.9",
     "@eslint/compat": "2.1.1",
     "@eslint/eslintrc": "3.3.7",
     "@eslint/js": "10.0.1",
@@ -36,13 +35,13 @@
     "eslint-import-resolver-node": "0.4.0",
     "eslint-import-resolver-webpack": "0.13.11",
     "eslint-plugin-import": "2.32.0",
-    "eslint-plugin-jest": "29.17.5",
     "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-prettier": "5.5.7",
     "eslint-plugin-react": "7.37.5",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "17.15.1",
     "husky": "9.1.7",
+    "knip": "6.58.0",
     "lerna": "10.1.3",
     "lint-staged": "17.7.1",
     "playwright": "1.66.1",
@@ -65,7 +64,8 @@
     "test": "lerna run test",
     "serve-storybook": "lerna run serve-storybook --parallel",
     "test-storybook": "lerna run test-storybook",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "check-unused": "knip --dependencies"
   },
   "repository": {
     "type": "git",
@@ -95,9 +95,6 @@
     },
     "eslint-plugin-import": {
       "eslint": "$eslint"
-    },
-    "eslint-plugin-jest": {
-      "@typescript-eslint/eslint-plugin": "$@typescript-eslint/eslint-plugin"
     },
     "eslint-plugin-jsx-a11y": {
       "eslint": "$eslint"

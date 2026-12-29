@@ -2,8 +2,6 @@ import merge from 'lodash/merge';
 
 import { createSummary } from './create-summary';
 import * as webpack from '../webpack';
-import * as lighthouse from '../lighthouse';
-import * as browsertime from '../browsertime';
 import { JobData, JobMetricsSource, Source, SourceData } from '../constants';
 
 interface SourceResult {
@@ -17,7 +15,7 @@ interface SourceModule {
   extract: (rawData: any, balien: any) => any;
 }
 
-const SOURCE_MODULES: Record<string, SourceModule> = { webpack, lighthouse, browsertime };
+const SOURCE_MODULES: Record<string, SourceModule> = { webpack };
 
 export const createJob = (source: SourceData, baseline?: JobData): JobData =>
   Object.values(Source).reduce((agg, sourcePath) => {

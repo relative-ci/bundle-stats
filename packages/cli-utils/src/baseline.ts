@@ -1,9 +1,9 @@
 import path from 'path';
 import fs from 'fs/promises';
-import findCacheDir from 'find-cache-dir';
+import findCacheDirectory from 'find-cache-directory';
 
 export const BASELINE_STATS_DIR =
-  findCacheDir({ name: 'bundle-stats' }) || path.join(process.cwd(), './node_modules/.cache');
+  findCacheDirectory({ name: 'bundle-stats' }) || path.join(process.cwd(), './node_modules/.cache');
 export const BASELINE_STATS_BASE = 'baseline.json';
 
 /**

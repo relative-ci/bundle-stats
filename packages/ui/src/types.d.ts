@@ -1,22 +1,22 @@
 import type { ReportMetricRow } from '@bundle-stats/utils';
-import type { Asset, Module } from '@bundle-stats/utils/types/webpack/types';
+import type { Asset, Module } from '@bundle-stats/utils/webpack';
 
 export interface SortAction {
   field: string;
   direction: 'asc' | 'desc' | '';
 }
 
-interface FilterFieldData {
+export interface FilterFieldData {
   label: string;
   defaultValue: boolean;
   disabled?: boolean;
 }
 
-interface ChildFilterFieldData extends FilterFieldData {
+export interface ChildFilterFieldData extends FilterFieldData {
   key: string;
 }
 
-type FilterGroupFieldData = {
+export type FilterGroupFieldData = {
   label: string;
   children: Array<ChildFilterFieldData>;
 };

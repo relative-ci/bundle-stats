@@ -1,10 +1,12 @@
 import path from 'path';
 import { vol } from 'memfs';
 
+import { vi } from 'vitest';
+
 import { generateReports } from '../reports';
 import { BASELINE_STATS_DIR, BASELINE_STATS_BASE } from '../baseline';
 
-jest.mock('fs/promises');
+vi.mock('fs/promises');
 
 const SOURCE_CURRENT = {
   assets: [
@@ -71,7 +73,7 @@ describe('generateAssets', () => {
     });
 
     test('should generate reports with compare option and custom baselineFilepath', async () => {
-      const baselineDir = path.join(__dirname, 'dist');
+      const baselineDir = path.join(import.meta.dirname, 'dist');
       const baselineFilepath = path.join(baselineDir, 'custom.json');
 
       vol.fromJSON({
@@ -101,7 +103,7 @@ describe('generateAssets', () => {
     });
 
     test('should generate reports and save current stats to relative baseline', async () => {
-      const outputPath = path.join(__dirname, 'dist');
+      const outputPath = path.join(import.meta.dirname, 'dist');
       const baselineDir = path.relative(
         outputPath,
         path.dirname(path.join(BASELINE_STATS_DIR, BASELINE_STATS_BASE)),
@@ -117,7 +119,7 @@ describe('generateAssets', () => {
     });
 
     test('should generate reports and save current stats to custom baseline', async () => {
-      const baselineFilepath = path.join(__dirname, 'custom-baseline.json');
+      const baselineFilepath = path.join(import.meta.dirname, 'custom-baseline.json');
       const relativeBaselineFilepath = path.relative(process.cwd(), baselineFilepath);
 
       const reports = await generateReports(SOURCE_CURRENT, { baseline: true, baselineFilepath });

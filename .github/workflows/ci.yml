@@ -32,15 +32,19 @@ jobs:
           retention-days: 1
           # add glob on the first directory to force paths relative to current directory
           path: |
-            packages*/*/lib/**
-            packages*/*/lib-esm/**
             packages*/*/dist/**
-            packages*/*/types/**
             packages/cli/__fixtures__/*
 
       # Publish new version to local registry
       - name: Run local npm registry
+        shell: bash
         run: ./scripts/local-registry.sh &
+
+      - name: Wait for local npm registry
+        shell: bash
+        run: |
+          npx wait-on --timeout 60000 http://localhost:4873/-/ping
+          npm config get registry | grep -q 'localhost:4873'
 
       - name: Publish bundle-stats packages locally
         run: ./scripts/local-registry-publish.sh
@@ -153,7 +157,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        node: [26, 24, 22, 20, 18, 16, 14]
+        node: [26, 24, 22]
     runs-on: ${{ matrix.os }}
     name: CLI ${{ matrix.os }} nodejs ${{ matrix.node }}
     steps:
@@ -177,10 +181,17 @@ jobs:
           name: local-registry
 
       - name: Install dependencies
-        run: npm install -g verdaccio@v5
+        run: npm install -g verdaccio@v5 wait-on@9
 
       - name: Run local npm registry
+        shell: bash
         run: ./scripts/local-registry.sh &
+
+      - name: Wait for local npm registry
+        shell: bash
+        run: |
+          wait-on --timeout 60000 http://localhost:4873/-/ping
+          npm config get registry | grep -q 'localhost:4873'
 
       - name: Test package
         run: npm run test:package
@@ -194,31 +205,17 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest]
-        node: [26, 24, 22, 20, 18, 16, 14]
+        node: [26, 24, 22]
         webpack: ["webpack4", "webpack5"]
         exclude:
           - webpack: "webpack4"
             node: 26
           - webpack: "webpack4"
             node: 24
-          - webpack: "webpack4"
-            node: 22
-          - webpack: "webpack4"
-            node: 20
-          - webpack: "webpack4"
-            node: 18
           - os: windows-latest
             node: 26
           - os: windows-latest
             node: 24
-          - os: windows-latest
-            node: 22
-          - os: windows-latest
-            node: 20
-          - os: windows-latest
-            node: 18
-          - os: windows-latest
-            node: 16
     runs-on: ${{ matrix.os }}
     name: ${{ matrix.webpack }} plugin ${{ matrix.os }} nodejs ${{ matrix.node }}
     steps:
@@ -242,10 +239,17 @@ jobs:
           name: local-registry
 
       - name: Install verdaccio
-        run: npm install -g verdaccio@v5
+        run: npm install -g verdaccio@v5 wait-on@9
 
       - name: Run local npm registry
+        shell: bash
         run: ./scripts/local-registry.sh &
+
+      - name: Wait for local npm registry
+        shell: bash
+        run: |
+          wait-on --timeout 60000 http://localhost:4873/-/ping
+          npm config get registry | grep -q 'localhost:4873'
 
       - name: Test package
         run: npm run test:package -- -t ${{ matrix.webpack }}
@@ -259,21 +263,13 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        node: [26, 24, 22, 20, 18, 16]
+        node: [26, 24, 22]
         rollup: [3, 4]
         exclude:
           - rollup: 3
             node: 26
           - rollup: 3
             node: 24
-          - rollup: 3
-            node: 22
-          - rollup: 3
-            node: 20
-          - rollup: 3
-            node: 18
-          - rollup: 4
-            node: 16
     runs-on: ${{ matrix.os }}
     name: rollup ${{ matrix.rollup}} plugin nodejs ${{ matrix.node }}
     steps:
@@ -297,15 +293,22 @@ jobs:
           name: local-registry
 
       - name: Install verdaccio
-        run: npm install -g verdaccio@v5
+        run: npm install -g verdaccio@v5 wait-on@9
 
       - name: Run local npm registry
+        shell: bash
         run: ./scripts/local-registry.sh &
+
+      - name: Wait for local npm registry
+        shell: bash
+        run: |
+          wait-on --timeout 60000 http://localhost:4873/-/ping
+          npm config get registry | grep -q 'localhost:4873'
 
       - name: Install test dependencies
         run: |
-          npm install --force --legacy-peer-deps
-          npm install --no-save --force --legacy-peer-deps rollup@${{ matrix.rollup }}
+          npm install --force
+          npm install --no-save --force rollup@${{ matrix.rollup }}
         working-directory: packages/rollup-plugin/test/package
 
       - name: Test package

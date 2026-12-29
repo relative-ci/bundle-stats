@@ -18,15 +18,6 @@ updates:
     target-branch: "master"
     open-pull-requests-limit: 25
     groups:
-      babel:
-        patterns:
-          - "@babel/*"
-      jest:
-        patterns:
-          - "jest"
-          - "jest-cli"
-          - "babel-jest"
-          - "jest-environment-jsdom"
       playwright:
         patterns:
           - "@playwright/*"
@@ -40,6 +31,10 @@ updates:
         patterns:
           - "storybook"
           - "@storybook/*"
+      tsdown:
+        patterns:
+          - "tsdown"
+          - "@tsdown/*"
       typescript-eslint:
         patterns:
           - "@typescript-eslint/*"
@@ -47,3 +42,8 @@ updates:
         patterns:
           - "@vitest/*"
           - "vitest"
+      vite:
+        patterns:
+          - "vite"
+          - "vite-plugin-*"
+          - "@vitejs/*"

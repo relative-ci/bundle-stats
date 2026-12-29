@@ -1,4 +1,4 @@
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
 
-module.exports = fs.readFileSync(path.join(__dirname, 'dist', 'index.html'), 'utf8');
+export default fs.readFileSync(path.join(import.meta.dirname, 'dist', 'index.html'), 'utf8');

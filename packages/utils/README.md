@@ -8,7 +8,7 @@ Common utilities for [bundle-stats](https://github.com/relative-ci/bundle-stats)
 
 ```js
 import { createJobs, createReport } from '@bundle-stats/utils';
-import * as webpack from '@bundle-stats/utils/lib/webpack';
+import * as webpack from '@bundle-stats/utils/webpack';
 
 // Get webpack stats data
 const WEBPACK_STATS_CURRENT = {/* ... */};
@@ -84,7 +84,7 @@ Rollup plugin to generate bundle stats report for vite/rolldown/rollup.
 
 ### :first_quarter_moon: [relative-ci/compare](https://compare.relative-ci.com)
 
-Standalone web application to compare Webpack/Lighthouse/Browsertime stats.
+Standalone web application to compare Webpack stats.
 
 [Compare bundle stats](https://compare.relative-ci.com)
 

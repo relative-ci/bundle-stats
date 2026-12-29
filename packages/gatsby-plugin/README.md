@@ -47,6 +47,8 @@ or
 yarn add --dev gatsby-plugin-bundle-stats
 ```
 
+> **Note:** gatsby-plugin-bundle-stats is published as an ES module and requires Node.js >= 22.12 and Gatsby >= 5.3.
+
 ## Available options
 
 See [bundle-stats-webpack-plugin options](https://github.com/relative-ci/bundle-stats/tree/master/packages/webpack-plugin#bundlestatswebpackpluginoptions).
@@ -128,7 +130,7 @@ Rollup plugin to generate bundle stats report for vite/rolldown/rollup.
 
 ### :first_quarter_moon: [relative-ci/compare](https://compare.relative-ci.com)
 
-Standalone web application to compare Webpack/Lighthouse/Browsertime stats.
+Standalone web application to compare Webpack stats.
 
 [Compare bundle stats](https://compare.relative-ci.com)
 
