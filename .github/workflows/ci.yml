@@ -58,6 +58,24 @@ jobs:
           path: |
             .verdaccio-storage*/**/*
 
+  type-check:
+    needs:
+      - build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Setup node & npm
+        uses: relative-ci/.github/actions/setup-node-npm@v1.3.0
+
+      - name: Download build files
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: build-artifacts
+
+      - name: type-check
+        run: npm run type-check
+
   lint:
     needs:
       - build
@@ -96,6 +114,7 @@ jobs:
 
   test-storybook:
     needs:
+      - type-check
       - lint
       - test-unit
     runs-on: ubuntu-latest
@@ -127,6 +146,7 @@ jobs:
 
   test-e2e:
     needs:
+      - type-check
       - lint
       - test-unit
     runs-on: ubuntu-latest
