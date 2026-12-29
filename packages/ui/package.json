@@ -59,7 +59,7 @@
     "hex-rgb": "5.0.0",
     "identity-obj-proxy": "3.0.0",
     "jest-date-mock": "1.0.10",
-    "jsdom": "30.0.1",
+    "jsdom": "31.3.0",
     "lodash": "4.18.1",
     "playwright": "1.66.1",
     "prop-types": "15.8.1",
