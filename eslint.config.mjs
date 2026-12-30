@@ -31,6 +31,9 @@ const config = [
       'packages/integrations/*/dist/**',
       'packages/integrations/*/types/**',
       'packages/integrations/*/storybook-static/**',
+      'packages/plugins/*/dist/**',
+      'packages/plugins/*/types/**',
+      'packages/plugins/*/storybook-static/**',
       'packages/reports/*/dist/**',
       'packages/reports/*/types/**',
       'packages/reports/*/storybook-static/**',
@@ -197,11 +200,11 @@ const config = [
     },
   },
 
-  // Per-package: plugin-webpack-filter, plugin-webpack-validate, integrations/rollup
+  // Per-package: plugins/webpack-filter, plugins/webpack-validate, integrations/rollup
   {
     files: [
-      'packages/plugin-webpack-filter/**',
-      'packages/plugin-webpack-validate/**',
+      'packages/plugins/webpack-filter/**',
+      'packages/plugins/webpack-validate/**',
       'packages/integrations/rollup/**',
     ],
     rules: {

@@ -34,6 +34,7 @@ jobs:
           path: |
             packages*/*/dist/**
             packages*/integrations/*/dist/**
+            packages*/plugins/*/dist/**
             packages*/reports/*/dist/**
             packages*/shared/*/dist/**
             packages/cli/__fixtures__/*

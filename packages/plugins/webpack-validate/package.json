@@ -38,7 +38,7 @@
   "bugs": {
     "url": "https://github.com/relative-ci/bundle-stats/issues"
   },
-  "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/plugin-webpack-filter#readme",
+  "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/plugins/webpack-validate#readme",
   "devDependencies": {
     "rimraf": "6.1.6",
     "tsdown": "0.23.13",
