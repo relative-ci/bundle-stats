@@ -65,7 +65,7 @@ export type Plugin = {
     this: PluginContext,
     outputOptions: OutputOptions,
     bundle: OutputBundle,
-    isWrite: boolean
+    isWrite: boolean,
   ) => void | Promise<void>;
 };
 
@@ -87,22 +87,14 @@ export type RollupStatsOptions = {
 };
 
 export type RollupStatsOptionsOrOutputOptions =
-  | RollupStatsOptions
-  | ((outputOptions: OutputOptions) => RollupStatsOptions);
+  RollupStatsOptions | ((outputOptions: OutputOptions) => RollupStatsOptions);
 
-export function rollupStats(
-  options: RollupStatsOptionsOrOutputOptions = {}
-): Plugin {
+export function rollupStats(options: RollupStatsOptionsOrOutputOptions = {}): Plugin {
   return {
     name: PLUGIN_NAME,
     async generateBundle(context, bundle) {
-      const resolvedOptions =
-        typeof options === 'function' ? options(context) : options;
-      const {
-        fileName,
-        stats: statsOptions,
-        write = rollupStatsWrite,
-      } = resolvedOptions || {};
+      const resolvedOptions = typeof options === 'function' ? options(context) : options;
+      const { fileName, stats: statsOptions, write = rollupStatsWrite } = resolvedOptions || {};
 
       const resolvedFileName = fileName || DEFAULT_FILE_NAME;
       const filepath = path.isAbsolute(resolvedFileName)
@@ -115,12 +107,9 @@ export function rollupStats(
         const res = await write(filepath, stats);
         const outputSize = Buffer.byteLength(res.content, 'utf-8');
 
-        this.info(
-          `Stats saved to ${res.filepath} (${formatFileSize(outputSize)})`
-        );
+        this.info(`Stats saved to ${res.filepath} (${formatFileSize(outputSize)})`);
       } catch (error: unknown) {
-        const message =
-          error instanceof Error ? error.message : JSON.stringify(error);
+        const message = error instanceof Error ? error.message : JSON.stringify(error);
 
         // Log error, but do not throw to allow the compilation to continue
         this.warn(message);

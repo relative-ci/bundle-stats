@@ -4,10 +4,7 @@ import { describe, test, expect, beforeEach } from 'vitest';
 import { build as vite } from 'vite';
 import { vol } from 'memfs';
 
-import config, {
-  relativeFileNameConfig,
-  absoluteFileNameConfig,
-} from './case-options';
+import config, { relativeFileNameConfig, absoluteFileNameConfig } from './case-options';
 
 describe('package - vite options', () => {
   beforeEach(() => {
@@ -19,7 +16,7 @@ describe('package - vite options', () => {
 
     const actual = await fs.readFile(
       path.join(__dirname, config.build?.outDir, 'stats.json'),
-      'utf8'
+      'utf8',
     );
     const stats = JSON.parse(actual);
     expect(stats['assets/index.js']).toMatchObject({
@@ -34,9 +31,9 @@ describe('package - vite options', () => {
       path.join(
         __dirname,
         relativeFileNameConfig.build?.outDir,
-        '../artifacts/stats-relative-path.json'
+        '../artifacts/stats-relative-path.json',
       ),
-      'utf8'
+      'utf8',
     );
     const stats = JSON.parse(actual);
 

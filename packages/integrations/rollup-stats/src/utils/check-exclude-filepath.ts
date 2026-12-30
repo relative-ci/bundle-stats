@@ -1,15 +1,13 @@
 type ExcludeFilepathParam = string | RegExp | ((filepath: string) => boolean);
 
-export type ExcludeFilepathPatterns =
-  | ExcludeFilepathParam
-  | Array<ExcludeFilepathParam>;
+export type ExcludeFilepathPatterns = ExcludeFilepathParam | Array<ExcludeFilepathParam>;
 
 /**
  * Check if filepath should be excluded based on patterns
  */
 export function checkExcludeFilepath(
   filepath: string,
-  patterns?: ExcludeFilepathPatterns
+  patterns?: ExcludeFilepathPatterns,
 ): boolean {
   if (!patterns) {
     return false;
@@ -18,7 +16,7 @@ export function checkExcludeFilepath(
   if (Array.isArray(patterns)) {
     let res = false;
 
-    for (let i = 0; i <= patterns.length - 1 && res === false; i++) {
+    for (let i = 0; i <= patterns.length - 1 && res === false; i += 1) {
       res = checkExcludeFilepath(filepath, patterns[i]);
     }
 
