@@ -26,7 +26,9 @@ describe('Webpack/extract/extractModulesPackagesDuplicate', () => {
           text: 'Bundle contains 2 duplicate packages',
         },
       });
+    });
 
+    test('should return insight when there are new duplicate packages and the baseline has none', () => {
       expect(
         getDuplicatePackagesInsight(
           {
@@ -36,13 +38,13 @@ describe('Webpack/extract/extractModulesPackagesDuplicate', () => {
           {},
         ),
       ).toEqual({
-        type: 'warning',
+        type: 'error',
         data: {
           packages: {
             'package-a': ['package-a', 'package-a~1'],
             'package-b': ['package-b', 'package-b~1'],
           },
-          text: 'Bundle contains 2 duplicate packages',
+          text: 'Bundle introduced 2 duplicate packages',
         },
       });
     });
@@ -286,6 +288,53 @@ describe('Webpack/extract/extractModulesPackagesDuplicate', () => {
           value: 3,
         },
       },
+    });
+  });
+
+  describe('baseline without duplicate packages', () => {
+    const currentExtractedData = {
+      metrics: {
+        packages: {
+          'package-a': { name: 'package-a', value: 50 },
+          'package-b:package-a': { name: 'package-a', value: 10 },
+        },
+      },
+    };
+
+    test('should return introduced insight when the baseline has modules', () => {
+      const actual = extractModulesPackagesDuplicate(null, currentExtractedData, {
+        insights: { webpack: {} },
+        metrics: {
+          webpack: { modules: { './src/index.js': { name: './src/index.js', value: 10 } } },
+        },
+      } as any);
+
+      expect(actual.insights?.duplicatePackagesV3).toEqual({
+        type: 'error',
+        data: {
+          text: 'Bundle introduced 1 duplicate package',
+          packages: { 'package-a': ['package-a', 'package-b:package-a'] },
+        },
+      });
+    });
+
+    test('should return contains insight when the baseline is missing or empty', () => {
+      const expected = {
+        type: 'warning',
+        data: {
+          text: 'Bundle contains 1 duplicate package',
+          packages: { 'package-a': ['package-a', 'package-b:package-a'] },
+        },
+      };
+
+      const noBaseline = extractModulesPackagesDuplicate(null, currentExtractedData);
+      expect(noBaseline.insights?.duplicatePackagesV3).toEqual(expected);
+
+      const emptyBaseline = extractModulesPackagesDuplicate(null, currentExtractedData, {
+        insights: { webpack: {} },
+        metrics: { webpack: { modules: {} } },
+      } as any);
+      expect(emptyBaseline.insights?.duplicatePackagesV3).toEqual(expected);
     });
   });
 });

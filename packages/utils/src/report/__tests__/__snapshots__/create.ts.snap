@@ -162,9 +162,9 @@ exports[`report / createReport > multiple sources 1`] = `
               "package-c",
             ],
           },
-          "text": "Bundle contains 1 duplicate package",
+          "text": "Bundle introduced 1 duplicate package",
         },
-        "type": "warning",
+        "type": "error",
       },
       "newPackages": {
         "data": {
