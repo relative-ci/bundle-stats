@@ -25,7 +25,7 @@ export default defineConfig({
     },
   ],
   optimizeDeps: {
-    // See the equivalent comment in `packages/ui/vitest.config.ts`. The JSX runtime is missed by
+    // See the equivalent comment in `packages/shared/ui/vitest.config.ts`. The JSX runtime is missed by
     // Vite's dependency scanner and, on a cold cache, its late discovery reloads the page
     // mid-suite. Listed under the aliased ids (`react` -> `preact/compat`, see
     // `build/storybook/main.mjs`) because that is what the browser ends up requesting.

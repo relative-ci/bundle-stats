@@ -3,9 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { createJobs } from '@bundle-stats/utils';
 
 /* eslint-disable import/no-relative-packages */
-import currentData from '../../../../fixtures/gladys/current.json';
-import baselineData from '../../../../fixtures/gladys/baseline.json';
-import { metaBaseline, metaCurrent } from '../../../../fixtures/meta';
+import currentData from '../../../../../fixtures/outline/current.json';
+import baselineData from '../../../../../fixtures/outline/baseline.json';
+import { metaBaseline, metaCurrent } from '../../../../../fixtures/meta';
 /* eslint-enable import/no-relative-packages */
 import { App } from '.';
 
@@ -22,13 +22,13 @@ const BASELINE_SOURCE = {
 const JOBS = createJobs([CURRENT_SOURCE, BASELINE_SOURCE]);
 
 /**
- * stack: preact-cli, webpack, npm
+ * stack: Vite, yarn
  *
- * - GitHub: https://github.com/GladysAssistant/Gladys
- * - RelativeCI project: https://app.relative-ci.com/projects/PUROh8FAVkDKmpUrqr4u
+ * - GitHub: https://github.com/outline/outline
+ * - RelativeCI project:  https://app.relative-ci.com/projects/TMqufq6bi8qzsOjEHSWY
  */
 const meta: Meta<typeof App> = {
-  title: 'App/Gladys',
+  title: 'App/Outline',
   component: App,
   parameters: {
     layout: 'fullscreen',

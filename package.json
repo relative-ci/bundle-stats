@@ -10,8 +10,8 @@
     "packages/plugin-webpack-validate",
     "packages/reports/html",
     "packages/shared/cli-utils",
-    "packages/shared/utils",
-    "packages/ui"
+    "packages/shared/ui",
+    "packages/shared/utils"
   ],
   "private": true,
   "description": "Analyze webpack stats(bundle size, assets, modules, packages) and compare the results between different builds.",

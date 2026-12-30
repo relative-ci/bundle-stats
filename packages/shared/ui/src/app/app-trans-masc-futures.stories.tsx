@@ -3,9 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { createJobs } from '@bundle-stats/utils';
 
 /* eslint-disable import/no-relative-packages */
-import currentData from '../../../../fixtures/outline/current.json';
-import baselineData from '../../../../fixtures/outline/baseline.json';
-import { metaBaseline, metaCurrent } from '../../../../fixtures/meta';
+import currentData from '../../../../../fixtures/trans-masc-futures/current.json';
+import baselineData from '../../../../../fixtures/trans-masc-futures/baseline.json';
+import { metaBaseline, metaCurrent } from '../../../../../fixtures/meta';
 /* eslint-enable import/no-relative-packages */
 import { App } from '.';
 
@@ -22,13 +22,13 @@ const BASELINE_SOURCE = {
 const JOBS = createJobs([CURRENT_SOURCE, BASELINE_SOURCE]);
 
 /**
- * stack: Vite, yarn
+ * stack: Next.JS, pnpm
  *
- * - GitHub: https://github.com/outline/outline
- * - RelativeCI project:  https://app.relative-ci.com/projects/TMqufq6bi8qzsOjEHSWY
+ * - GitHub: https://github.com/weareinreach/TransMascFutures
+ * - RelativeCI project: https://app.relative-ci.com/projects/KjzseHt4clXSZ8GDcFc7
  */
 const meta: Meta<typeof App> = {
-  title: 'App/Outline',
+  title: 'App/TransMascFutures',
   component: App,
   parameters: {
     layout: 'fullscreen',

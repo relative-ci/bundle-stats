@@ -3,9 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { createJobs } from '@bundle-stats/utils';
 
 /* eslint-disable import/no-relative-packages */
-import currentData from '../../../../fixtures/home-assistant/current.json';
-import baselineData from '../../../../fixtures/home-assistant/baseline.json';
-import { metaBaseline, metaCurrent } from '../../../../fixtures/meta';
+import currentData from '../../../../../fixtures/gladys/current.json';
+import baselineData from '../../../../../fixtures/gladys/baseline.json';
+import { metaBaseline, metaCurrent } from '../../../../../fixtures/meta';
 /* eslint-enable import/no-relative-packages */
 import { App } from '.';
 
@@ -21,8 +21,14 @@ const BASELINE_SOURCE = {
 
 const JOBS = createJobs([CURRENT_SOURCE, BASELINE_SOURCE]);
 
+/**
+ * stack: preact-cli, webpack, npm
+ *
+ * - GitHub: https://github.com/GladysAssistant/Gladys
+ * - RelativeCI project: https://app.relative-ci.com/projects/PUROh8FAVkDKmpUrqr4u
+ */
 const meta: Meta<typeof App> = {
-  title: 'App/HomeAssistant',
+  title: 'App/Gladys',
   component: App,
   parameters: {
     layout: 'fullscreen',
@@ -36,12 +42,6 @@ export default meta;
 
 type Story = StoryObj<typeof App>;
 
-/**
- * stack: Vite, yarn
- *
- * - GitHub: https://github.com/home-assistant/frontend
- * - RelativeCI project: https://app.relative-ci.com/projects/ZyS69RCzSjYaQA6vUq06
- */
 export const Default: Story = {
   render: (args) => <App jobs={JOBS} {...args} />,
 };

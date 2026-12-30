@@ -3,9 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { createJobs } from '@bundle-stats/utils';
 
 /* eslint-disable import/no-relative-packages */
-import currentData from '../../../../fixtures/trans-masc-futures/current.json';
-import baselineData from '../../../../fixtures/trans-masc-futures/baseline.json';
-import { metaBaseline, metaCurrent } from '../../../../fixtures/meta';
+import currentData from '../../../../../fixtures/home-assistant/current.json';
+import baselineData from '../../../../../fixtures/home-assistant/baseline.json';
+import { metaBaseline, metaCurrent } from '../../../../../fixtures/meta';
 /* eslint-enable import/no-relative-packages */
 import { App } from '.';
 
@@ -21,14 +21,8 @@ const BASELINE_SOURCE = {
 
 const JOBS = createJobs([CURRENT_SOURCE, BASELINE_SOURCE]);
 
-/**
- * stack: Next.JS, pnpm
- *
- * - GitHub: https://github.com/weareinreach/TransMascFutures
- * - RelativeCI project: https://app.relative-ci.com/projects/KjzseHt4clXSZ8GDcFc7
- */
 const meta: Meta<typeof App> = {
-  title: 'App/TransMascFutures',
+  title: 'App/HomeAssistant',
   component: App,
   parameters: {
     layout: 'fullscreen',
@@ -42,6 +36,12 @@ export default meta;
 
 type Story = StoryObj<typeof App>;
 
+/**
+ * stack: Vite, yarn
+ *
+ * - GitHub: https://github.com/home-assistant/frontend
+ * - RelativeCI project: https://app.relative-ci.com/projects/ZyS69RCzSjYaQA6vUq06
+ */
 export const Default: Story = {
   render: (args) => <App jobs={JOBS} {...args} />,
 };

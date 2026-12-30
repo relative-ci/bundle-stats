@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { createJobs } from '@bundle-stats/utils';
 
 /* eslint-disable import/no-relative-packages */
-import baselineStatsFixtures from '../../../../../fixtures/webpack-stats.baseline.json';
-import currentStatsFixtures from '../../../../../fixtures/webpack-stats.current.json';
+import baselineStatsFixtures from '../../../../../../fixtures/webpack-stats.baseline.json';
+import currentStatsFixtures from '../../../../../../fixtures/webpack-stats.current.json';
 /* eslint-enable import/no-relative-packages */
 import { getWrapperDecorator } from '../../stories';
 import { BundleModules } from '.';

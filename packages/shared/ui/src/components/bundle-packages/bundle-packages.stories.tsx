@@ -5,8 +5,8 @@ import set from 'lodash/set';
 import { PACKAGE_FILTERS, createJobs, Job } from '@bundle-stats/utils';
 
 /* eslint-disable import/no-relative-packages */
-import baselineStats from '../../../../../fixtures/webpack-stats.baseline.json';
-import currentStats from '../../../../../fixtures/webpack-stats.current.json';
+import baselineStats from '../../../../../../fixtures/webpack-stats.baseline.json';
+import currentStats from '../../../../../../fixtures/webpack-stats.current.json';
 /* eslint-enable import/no-relative-packages */
 import { getWrapperDecorator } from '../../stories';
 import { BundlePackages } from '.';

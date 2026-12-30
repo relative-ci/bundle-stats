@@ -89,14 +89,11 @@ export const generateGetRowFilter =
       }
 
       // Skip not matching source type
-      if (
-        !(
-          (filters[`${MODULE_SOURCE_TYPE}.${MODULE_FILTERS.FIRST_PARTY}`] &&
-            row.thirdParty === false) ||
-          (filters[`${MODULE_SOURCE_TYPE}.${MODULE_FILTERS.THIRD_PARTY}`] &&
-            row.thirdParty === true)
-        )
-      ) {
+      if (!(
+        (filters[`${MODULE_SOURCE_TYPE}.${MODULE_FILTERS.FIRST_PARTY}`] &&
+          row.thirdParty === false) ||
+        (filters[`${MODULE_SOURCE_TYPE}.${MODULE_FILTERS.THIRD_PARTY}`] && row.thirdParty === true)
+      )) {
         return false;
       }
 

@@ -27,7 +27,7 @@
         "Fixtures/*": ["../../../fixtures/*"]
       }
     },
-    "packages/ui": {
+    "packages/shared/ui": {
       "ignoreDependencies": [
         // Imported by src/css/default.css, knip does not parse CSS
         "modern-css-reset",

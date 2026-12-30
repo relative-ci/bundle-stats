@@ -6,9 +6,9 @@ import { createJobs } from '@bundle-stats/utils';
 import * as webpack from '@bundle-stats/utils/webpack';
 
 /* eslint-disable import/no-relative-packages */
-import baselineData from '../../../../../fixtures/webpack-stats.baseline.json';
-import currentData from '../../../../../fixtures/webpack-stats.current.json';
-import moduleItemsFixture from '../../../../../fixtures/module-items.json';
+import baselineData from '../../../../../../fixtures/webpack-stats.baseline.json';
+import currentData from '../../../../../../fixtures/webpack-stats.current.json';
+import moduleItemsFixture from '../../../../../../fixtures/module-items.json';
 /* eslint-enable import/no-relative-packages */
 import { MetricsTreemap, getTreemapNodes, getTreemapNodesGroupedByPath } from '.';
 

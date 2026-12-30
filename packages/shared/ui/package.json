@@ -43,7 +43,7 @@
   "bugs": {
     "url": "https://github.com/relative-ci/bundle-stats/issues"
   },
-  "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/ui#readme",
+  "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/shared/ui#readme",
   "devDependencies": {
     "@storybook/addon-vitest": "11.1.2",
     "@storybook/react": "11.1.2",

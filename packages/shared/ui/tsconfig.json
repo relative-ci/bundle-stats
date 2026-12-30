@@ -1,5 +1,5 @@
 {
-  "extends": "../../tsconfig.json",
+  "extends": "../../../tsconfig.json",
   "compilerOptions": {
     // Storybook transpiles with esbuild (one file at a time), which cannot tell a re-exported
     // type from a re-exported value. Fail the build instead of the preview.
