@@ -5,6 +5,7 @@
     "packages/integrations/gatsby",
     "packages/integrations/next",
     "packages/integrations/rollup",
+    "packages/integrations/rollup-stats",
     "packages/integrations/webpack",
     "packages/plugins/webpack-filter",
     "packages/plugins/webpack-validate",

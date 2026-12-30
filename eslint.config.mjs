@@ -44,6 +44,7 @@ const config = [
       'packages/cli/test/**',
       'packages/integrations/webpack/test/**',
       'packages/integrations/rollup/test/**',
+      'packages/integrations/rollup-stats/test/package/**',
     ],
   },
 
@@ -200,12 +201,14 @@ const config = [
     },
   },
 
-  // Per-package: plugins/webpack-filter, plugins/webpack-validate, integrations/rollup
+  // Per-package: plugins/webpack-filter, plugins/webpack-validate, integrations/rollup,
+  // integrations/rollup-stats
   {
     files: [
       'packages/plugins/webpack-filter/**',
       'packages/plugins/webpack-validate/**',
       'packages/integrations/rollup/**',
+      'packages/integrations/rollup-stats/**',
     ],
     rules: {
       'import/no-cycle': ['warn', { maxDepth: 1 }],

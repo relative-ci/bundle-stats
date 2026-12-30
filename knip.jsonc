@@ -40,6 +40,11 @@
     "packages/integrations/rollup": {
       "vitest": false
     },
+    "packages/integrations/rollup-stats": {
+      "vitest": {
+        "entry": ["test/unit/**/*.test.ts"]
+      }
+    },
     "packages/integrations/webpack": {
       "vitest": {
         "config": ["vitest.config.ts"],
