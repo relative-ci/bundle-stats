@@ -1,6 +1,6 @@
 {
   "name": "next-plugin-bundle-stats",
-  "version": "5.0.0-beta.2",
+  "version": "5.0.0-beta.3",
   "description": "In-depth bundle analyzer for webpack(bundle size, assets, modules)",
   "type": "module",
   "main": "index.js",
@@ -39,7 +39,7 @@
   },
   "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/integrations/next#readme",
   "dependencies": {
-    "bundle-stats-webpack-plugin": "^5.0.0-beta.2"
+    "bundle-stats-webpack-plugin": "^5.0.0-beta.3"
   },
   "peerDependencies": {
     "next": ">=5.0.0 <17.0.0"
