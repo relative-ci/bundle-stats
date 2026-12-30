@@ -32,7 +32,7 @@ export default defineConfig({
     include: ['preact/compat/jsx-runtime', 'preact/compat/jsx-dev-runtime'],
   },
   test: {
-    name: 'html-templates:storybook',
+    name: 'report-html:storybook',
     // Same `configDir` misassumption as `fix-storybook-vitest-root` above, but on the Vitest
     // side: `storybookTest` resolves the story globs and `setupFiles` against a root it derives
     // from `configDir`. `dir` is the first source it reads, so set it explicitly.

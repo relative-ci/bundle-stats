@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/knip/schema-jsonc.json",
   // Declarations emitted by the build, already covered by the sources
-  "ignore": ["packages/*/dist/**"],
+  "ignore": ["packages/*/dist/**", "packages/reports/*/dist/**"],
   "workspaces": {
     ".": {
       "ignoreDependencies": [
@@ -16,10 +16,10 @@
     "packages/gatsby-plugin": {
       "entry": ["gatsby-node.js"]
     },
-    "packages/html-templates": {
+    "packages/reports/html": {
       // Alias defined in build/storybook/main.mjs
       "paths": {
-        "Fixtures/*": ["../../fixtures/*"]
+        "Fixtures/*": ["../../../fixtures/*"]
       }
     },
     "packages/ui": {

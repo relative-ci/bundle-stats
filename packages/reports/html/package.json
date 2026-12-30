@@ -1,5 +1,5 @@
 {
-  "name": "@bundle-stats/html-templates",
+  "name": "@bundle-stats/report-html",
   "version": "5.0.0-beta.1",
   "description": "HTML templates for report generation.",
   "type": "module",
@@ -27,6 +27,9 @@
     "url": "https://relative-ci.com"
   },
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/relative-ci/bundle-stats.git"
@@ -34,7 +37,7 @@
   "bugs": {
     "url": "https://github.com/relative-ci/bundle-stats/issues"
   },
-  "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/html-templates#readme",
+  "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/reports/html#readme",
   "devDependencies": {
     "@bundle-stats/ui": "^5.0.0-beta.1",
     "@bundle-stats/utils": "^5.0.0-beta.1",

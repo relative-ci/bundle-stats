@@ -1,5 +1,5 @@
 import type { Job } from '@bundle-stats/utils';
-import htmlTemplates from '@bundle-stats/html-templates';
+import reportHtml from '@bundle-stats/report-html';
 
 import { INITIAL_DATA_PATTERN, OUTPUT_FILENAME, OutputType } from './constants';
 
@@ -11,7 +11,7 @@ export const createHTMLArtifact: CreateArtifactFn = (jobs) => {
   const initialDataJobs = jobs.map((job) => Object.assign({}, job, { rawData: undefined }));
 
   // Inject data into the template
-  let output = htmlTemplates.replace(
+  let output = reportHtml.replace(
     INITIAL_DATA_PATTERN,
     `window.__INITIAL_DATA__ = ${JSON.stringify(initialDataJobs)}`,
   );

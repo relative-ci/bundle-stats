@@ -1,3 +1,4 @@
+.env
 .eslintignore
 .eslintrc.js
 artifacts
@@ -9,6 +10,7 @@ postcss.config.js
 settings.js
 src
 storybook
+storybook-static
 stylelint.config.js
 webpack.config.*
 __snapshots__

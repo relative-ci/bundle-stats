@@ -28,6 +28,9 @@ const config = [
       'packages/*/dist/**',
       'packages/*/types/**',
       'packages/*/storybook-static/**',
+      'packages/reports/*/dist/**',
+      'packages/reports/*/types/**',
+      'packages/reports/*/storybook-static/**',
       // Test packages embedded in the repo
       'packages/cli/test/**',
       'packages/webpack-plugin/test/**',
@@ -210,9 +213,9 @@ const config = [
     },
   },
 
-  // Per-package: html-templates (root-level overrides)
+  // Per-package: reports/html (root-level overrides)
   {
-    files: ['packages/html-templates/**'],
+    files: ['packages/reports/html/**'],
     languageOptions: {
       globals: {
         __DEVELOPMENT__: true,
@@ -242,9 +245,9 @@ const config = [
     },
   },
 
-  // Per-package: html-templates src (webpack resolver for aliases)
+  // Per-package: reports/html src (webpack resolver for aliases)
   {
-    files: ['packages/html-templates/src/**/*.{js,jsx}'],
+    files: ['packages/reports/html/src/**/*.{js,jsx}'],
     settings: {
       'import/resolver': {
         webpack: {

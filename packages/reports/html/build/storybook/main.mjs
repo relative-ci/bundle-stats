@@ -6,7 +6,7 @@ import svgr from 'vite-plugin-svgr';
 
 const CONFIG_DIR = dirname(fileURLToPath(import.meta.url));
 // Stories read the shared fixtures from the monorepo root, outside of the package directory
-const ROOT_DIR = join(CONFIG_DIR, '../../../..');
+const ROOT_DIR = join(CONFIG_DIR, '../../../../..');
 
 const pkg = JSON.parse(readFileSync(join(CONFIG_DIR, '../../package.json'), 'utf8'));
 

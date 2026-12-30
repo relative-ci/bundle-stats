@@ -1,6 +1,6 @@
-# @bundle-stats/html-templates
+# @bundle-stats/report-html
 
-[![](https://img.shields.io/npm/v/html-templates.svg)](https://www.npmjs.com/package/html-templates)
+[![](https://img.shields.io/npm/v/@bundle-stats/report-html.svg)](https://www.npmjs.com/package/@bundle-stats/report-html)
 [![Relative CI](https://badges.relative-ci.com/badges/V1bXuieJbYttHCS75L8G)](https://app.relative-ci.com/projects/V1bXuieJbYttHCS75L8G)
 
 HTML report for [bundle-stats](https://github.com/relative-ci/bundle-stats)
