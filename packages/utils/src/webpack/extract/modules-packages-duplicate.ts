@@ -91,7 +91,7 @@ export const getDuplicatePackagesInsight = (
       newDuplicateInstancesCount > 1 || removedDuplicateInstancesCount > 1 ? 'packages' : 'package';
     text = `Bundle introduced ${newDuplicateInstancesCount} and removed ${removedDuplicateInstancesCount} duplicate ${item}`;
     insightType = InsightType.ERROR;
-  } else if (newDuplicateInstancesCount > 0 && !isEmpty(baselineDuplicatePackagesMap)) {
+  } else if (newDuplicateInstancesCount > 0 && baselineDuplicatePackagesMap) {
     // New duplicate packages and baseline comparison
     const item = newDuplicateInstancesCount > 1 ? 'packages' : 'package';
     text = `Bundle introduced ${newDuplicateInstancesCount} duplicate ${item}`;
@@ -187,7 +187,8 @@ export const extractModulesPackagesDuplicate = (
   const baselineDuplicatePackages =
     baselineJob?.insights?.webpack?.duplicatePackagesV3?.data?.packages ||
     baselineJob?.insights?.webpack?.duplicatePackages?.data ||
-    {};
+    // The baseline has no duplicate packages. Skip the comparison when the baseline is missing or empty
+    (isEmpty(baselineJob?.metrics?.webpack?.modules) ? undefined : {});
 
   const noDuplicatesDuplicatePackagesV3 = getDuplicatePackagesInsight(
     {},
