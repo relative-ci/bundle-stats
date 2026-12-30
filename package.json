@@ -47,7 +47,7 @@
     "lint-staged": "17.7.1",
     "playwright": "1.66.1",
     "prettier": "3.10.3",
-    "react-is": "^18.3.1",
+    "react-is": "^19.3.1",
     "rimraf": "6.1.6",
     "typescript": "6.0.3",
     "verdaccio": "^7.2.1",
