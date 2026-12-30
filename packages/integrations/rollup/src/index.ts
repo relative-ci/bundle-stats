@@ -2,7 +2,7 @@ import * as path from 'path';
 import * as fs from 'fs/promises';
 // @ts-ignore
 import { bundleToWebpackStats } from 'rollup-plugin-webpack-stats/transform';
-import { ReportOptions, generateReports } from '@bundle-stats/cli-utils';
+import { ReportOptions, generateReports } from '@bundle-stats/node-utils';
 import type { Plugin } from './types';
 
 const NAME = 'bundleStats';

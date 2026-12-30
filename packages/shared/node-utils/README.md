@@ -1,24 +1,24 @@
-# @bundle-stats/cli-utils
+# @bundle-stats/node-utils
 
-[![](https://img.shields.io/npm/v/@bundle-stats/cli-utils)](https://www.npmjs.com/package/@bundle-stats/cli-utils)
+[![](https://img.shields.io/npm/v/@bundle-stats/node-utils)](https://www.npmjs.com/package/@bundle-stats/node-utils)
 
-CLI utilities for [bundle-stats](https://github.com/relative-ci/bundle-stats)
+Node.js utilities for [bundle-stats](https://github.com/relative-ci/bundle-stats)
 
 ## Related projects
 
-### :cyclone: [relative-ci.com](https://relative-ci.com?utm_medium=bundle-stats-cli-utils)
+### :cyclone: [relative-ci.com](https://relative-ci.com?utm_medium=bundle-stats-node-utils)
 
 #### Automated bundle analysis, reviews and monitoring - Quickly identify and fix bundle regressions before shipping to production.
 
 - :crystal_ball: In-depth bundle stats analysis for every build
 - :chart_with_upwards_trend: Monitor bundle stats changes and identify opportunities for optimizations
-- :bell: Quick feedback with [rule based automated review flow](https://relative-ci.com/documentation/setup/configure/integrations/github-commit-status-review?utm_medium=bundle-stats-cli-utils), [GitHub Pull Request comments](https://relative-ci.com/documentation/setup/configure/integrations/github-pull-request-comment?utm_medium=bundle-stats-cli-utils), [GitHub check reports](https://relative-ci.com/documentation/setup/configure/integrations/github-check-report?utm_medium=bundle-stats-cli-utils), or [Slack messages](https://relative-ci.com/documentation/setup/configure/integrations/slack-notification?utm_medium=bundle-stats-cli-utils)
+- :bell: Quick feedback with [rule based automated review flow](https://relative-ci.com/documentation/setup/configure/integrations/github-commit-status-review?utm_medium=bundle-stats-node-utils), [GitHub Pull Request comments](https://relative-ci.com/documentation/setup/configure/integrations/github-pull-request-comment?utm_medium=bundle-stats-node-utils), [GitHub check reports](https://relative-ci.com/documentation/setup/configure/integrations/github-check-report?utm_medium=bundle-stats-node-utils), or [Slack messages](https://relative-ci.com/documentation/setup/configure/integrations/slack-notification?utm_medium=bundle-stats-node-utils)
 - :wrench: Support for **webpack**, **vite**, **rspack**, **rollup**, **rolldown**
 - :hammer: Support for all major CI services(CircleCI, GitHub Actions, Gitlab CI, Jenkins, Travis CI)
 - :nut_and_bolt: Support for **npm**, **yarn** and **pnpm**; support for monorepos
-- :two_hearts: [**Always free** for **Open Source**](https://relative-ci.com/open-source?utm_medium=bundle-stats-cli-utils)
+- :two_hearts: [**Always free** for **Open Source**](https://relative-ci.com/open-source?utm_medium=bundle-stats-node-utils)
 
-[:rocket: Get started](https://relative-ci.com?utm_medium=bundle-stats-cli-utils)
+[:rocket: Get started](https://relative-ci.com?utm_medium=bundle-stats-node-utils)
 
 ### :first_quarter_moon: [relative-ci/compare](https://compare.relative-ci.com)
 

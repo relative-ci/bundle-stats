@@ -1,4 +1,4 @@
-import { ReportOptions } from '@bundle-stats/cli-utils';
+import { ReportOptions } from '@bundle-stats/node-utils';
 
 export class BundleStatsWebpackPlugin {
   constructor(options?: Partial<BundleStatsWebpackPlugin.Options>) {} // eslint-disable-line

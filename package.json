@@ -9,7 +9,7 @@
     "packages/plugin-webpack-filter",
     "packages/plugin-webpack-validate",
     "packages/reports/html",
-    "packages/shared/cli-utils",
+    "packages/shared/node-utils",
     "packages/shared/ui",
     "packages/shared/utils"
   ],

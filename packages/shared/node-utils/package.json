@@ -1,7 +1,7 @@
 {
-  "name": "@bundle-stats/cli-utils",
+  "name": "@bundle-stats/node-utils",
   "version": "5.0.0-beta.1",
-  "description": "BundleStats CLI utilities",
+  "description": "BundleStats Node.js utilities",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "exports": {
@@ -30,6 +30,9 @@
     "url": "https://relative-ci.com"
   },
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/relative-ci/bundle-stats.git"
@@ -37,7 +40,7 @@
   "bugs": {
     "url": "https://github.com/relative-ci/bundle-stats/issues"
   },
-  "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/shared/cli-utils#readme",
+  "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/shared/node-utils#readme",
   "dependencies": {
     "@bundle-stats/plugin-webpack-filter": "^5.0.0-beta.1",
     "@bundle-stats/report-html": "^5.0.0-beta.1",

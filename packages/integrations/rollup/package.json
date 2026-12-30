@@ -56,7 +56,7 @@
   },
   "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/integrations/rollup#readme",
   "dependencies": {
-    "@bundle-stats/cli-utils": "^5.0.0-beta.1",
+    "@bundle-stats/node-utils": "^5.0.0-beta.1",
     "rollup-plugin-stats": "3.0.3",
     "rollup-plugin-webpack-stats": "^4.0.3"
   },

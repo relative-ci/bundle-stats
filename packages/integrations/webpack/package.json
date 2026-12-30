@@ -54,7 +54,7 @@
   },
   "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/integrations/webpack#readme",
   "dependencies": {
-    "@bundle-stats/cli-utils": "^5.0.0-beta.1",
+    "@bundle-stats/node-utils": "^5.0.0-beta.1",
     "@bundle-stats/plugin-webpack-validate": "^5.0.0-beta.1",
     "lodash": "^4.18.1"
   },
