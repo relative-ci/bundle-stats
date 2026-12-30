@@ -35,6 +35,7 @@ jobs:
             packages*/*/dist/**
             packages*/integrations/*/dist/**
             packages*/reports/*/dist/**
+            packages*/shared/*/dist/**
             packages/cli/__fixtures__/*
 
       # Publish new version to local registry

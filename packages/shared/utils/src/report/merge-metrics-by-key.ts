@@ -4,7 +4,6 @@ import * as types from './types';
 
 type RunMetrics = Record<string, types.MetricValue>;
 
-/* eslint-disable prettier/prettier */
 const mergeWithRuns =
   (runIndex: number, runsCount: number) =>
   (aggregated: any, currentRun: any): Array<types.MetricValue | null> => {
@@ -14,7 +13,6 @@ const mergeWithRuns =
 
     return runs;
   };
-/* eslint-enable prettier/prettier */
 
 export const mergeMetricsByKey = (
   runs: Array<RunMetrics>,

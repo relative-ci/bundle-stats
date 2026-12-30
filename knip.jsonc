@@ -1,7 +1,12 @@
 {
   "$schema": "./node_modules/knip/schema-jsonc.json",
   // Declarations emitted by the build, already covered by the sources
-  "ignore": ["packages/*/dist/**", "packages/integrations/*/dist/**", "packages/reports/*/dist/**"],
+  "ignore": [
+    "packages/*/dist/**",
+    "packages/integrations/*/dist/**",
+    "packages/reports/*/dist/**",
+    "packages/shared/*/dist/**"
+  ],
   "workspaces": {
     ".": {
       "ignoreDependencies": [

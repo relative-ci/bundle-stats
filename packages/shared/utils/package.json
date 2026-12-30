@@ -1,27 +1,33 @@
 {
-  "name": "@bundle-stats/cli-utils",
+  "name": "@bundle-stats/utils",
   "version": "5.0.0-beta.1",
-  "description": "BundleStats CLI utilities",
+  "description": "BundleStats utils",
+  "type": "module",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "exports": {
     ".": {
       "types": "./dist/index.d.mts",
       "default": "./dist/index.mjs"
+    },
+    "./webpack": {
+      "types": "./dist/webpack.d.mts",
+      "default": "./dist/webpack.mjs"
     }
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">= 22.12"
   },
   "directories": {
     "dist": "dist"
-  },
-  "engines": {
-    "node": ">= 22.12"
   },
   "scripts": {
     "build": "npm run clean && tsdown",
     "clean": "rimraf ./dist",
     "lint": "eslint .",
     "type-check": "tsc",
-    "test": "vitest run"
+    "test": "TZ=UTC vitest run src"
   },
   "keywords": [],
   "author": {
@@ -37,22 +43,22 @@
   "bugs": {
     "url": "https://github.com/relative-ci/bundle-stats/issues"
   },
-  "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/cli-utils#readme",
+  "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/shared/utils#readme",
   "dependencies": {
     "@bundle-stats/plugin-webpack-filter": "^5.0.0-beta.1",
-    "@bundle-stats/report-html": "^5.0.0-beta.1",
-    "@bundle-stats/utils": "^5.0.0-beta.1",
-    "find-cache-directory": "^6.0.0",
-    "lodash": "^4.18.1",
-    "stream-chain": "^4.4.2",
-    "stream-json": "^3.9.0"
+    "@bundle-stats/plugin-webpack-validate": "^5.0.0-beta.1",
+    "serialize-query-params": "2.0.4"
   },
   "devDependencies": {
     "@types/lodash": "4.17.28",
-    "memfs": "4.80.1",
+    "jest-date-mock": "1.0.10",
+    "lodash": "4.18.1",
     "rimraf": "6.1.6",
     "tsdown": "0.23.13",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "lodash": "^4.0.0"
   }
 }

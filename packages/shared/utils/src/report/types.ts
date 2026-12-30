@@ -11,8 +11,7 @@ export interface ReportRow {
 }
 
 export type ReportMetricRun = { name?: MetricValue['name'] } & (
-  | MetricRunInfo
-  | MetricRunInfoBaseline
+  MetricRunInfo | MetricRunInfoBaseline
 );
 
 export interface ReportMetricRow {

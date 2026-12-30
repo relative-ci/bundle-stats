@@ -34,6 +34,9 @@ const config = [
       'packages/reports/*/dist/**',
       'packages/reports/*/types/**',
       'packages/reports/*/storybook-static/**',
+      'packages/shared/*/dist/**',
+      'packages/shared/*/types/**',
+      'packages/shared/*/storybook-static/**',
       // Test packages embedded in the repo
       'packages/cli/test/**',
       'packages/integrations/webpack/test/**',
@@ -208,9 +211,9 @@ const config = [
     },
   },
 
-  // Per-package: utils
+  // Per-package: shared/utils
   {
-    files: ['packages/utils/**'],
+    files: ['packages/shared/utils/**'],
     rules: {
       'import/no-cycle': [2, { maxDepth: 1 }],
     },

@@ -36,7 +36,7 @@ const calculateTotalByType = (assets) =>
 const getFilterInitialAssetsByType =
   (fileType) =>
   ({ name, isInitial }) =>
-    getFileType(name) === fileType && isInitial; // eslint-disable-line implicit-arrow-linebreak
+    getFileType(name) === fileType && isInitial;
 
 const calculateInitialTotals = (assets) => {
   const cssAssets = assets.filter(getFilterInitialAssetsByType(FILE_TYPE_CSS));

@@ -2,7 +2,6 @@
   "name": "bundle-stats-workspaces",
   "workspaces": [
     "packages/cli",
-    "packages/cli-utils",
     "packages/integrations/gatsby",
     "packages/integrations/next",
     "packages/integrations/rollup",
@@ -10,8 +9,9 @@
     "packages/plugin-webpack-filter",
     "packages/plugin-webpack-validate",
     "packages/reports/html",
-    "packages/ui",
-    "packages/utils"
+    "packages/shared/cli-utils",
+    "packages/shared/utils",
+    "packages/ui"
   ],
   "private": true,
   "description": "Analyze webpack stats(bundle size, assets, modules, packages) and compare the results between different builds.",

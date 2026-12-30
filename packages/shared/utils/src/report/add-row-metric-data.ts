@@ -5,7 +5,6 @@ import { MetricTypes } from '../constants';
 import { getMetricChanged } from './get-metric-changed';
 import * as types from './types';
 
-/* eslint-disable prettier/prettier */
 /**
  * Add metric item data
  */
@@ -55,4 +54,3 @@ export const getAddRowMetricData =
       runs: processedRuns,
     };
   };
-/* eslint-enable prettier/prettier */
