@@ -54,7 +54,7 @@
   "bugs": {
     "url": "https://github.com/relative-ci/bundle-stats/issues"
   },
-  "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/rollup-plugin#readme",
+  "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/integrations/rollup#readme",
   "dependencies": {
     "@bundle-stats/cli-utils": "^5.0.0-beta.1",
     "rollup-plugin-stats": "3.0.3",

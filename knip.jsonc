@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/knip/schema-jsonc.json",
   // Declarations emitted by the build, already covered by the sources
-  "ignore": ["packages/*/dist/**", "packages/reports/*/dist/**"],
+  "ignore": ["packages/*/dist/**", "packages/integrations/*/dist/**", "packages/reports/*/dist/**"],
   "workspaces": {
     ".": {
       "ignoreDependencies": [
@@ -13,7 +13,7 @@
         "verdaccio"
       ]
     },
-    "packages/gatsby-plugin": {
+    "packages/integrations/gatsby": {
       "entry": ["gatsby-node.js"]
     },
     "packages/reports/html": {
@@ -31,10 +31,10 @@
       ]
     },
     // test/package directories are standalone packages, with their own package.json
-    "packages/rollup-plugin": {
+    "packages/integrations/rollup": {
       "vitest": false
     },
-    "packages/webpack-plugin": {
+    "packages/integrations/webpack": {
       "vitest": {
         "config": ["vitest.config.ts"],
         "entry": ["src/**/*.test.js"]

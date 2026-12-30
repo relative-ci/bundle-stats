@@ -33,6 +33,7 @@ jobs:
           # add glob on the first directory to force paths relative to current directory
           path: |
             packages*/*/dist/**
+            packages*/integrations/*/dist/**
             packages*/reports/*/dist/**
             packages/cli/__fixtures__/*
 
@@ -276,7 +277,7 @@ jobs:
 
       - name: Test package
         run: npm run test:package -- -t ${{ matrix.webpack }}
-        working-directory: packages/webpack-plugin
+        working-directory: packages/integrations/webpack
 
   test-package-rollup-plugin:
     needs:
@@ -333,11 +334,11 @@ jobs:
         run: |
           npm install --force
           npm install --no-save --force rollup@${{ matrix.rollup }}
-        working-directory: packages/rollup-plugin/test/package
+        working-directory: packages/integrations/rollup/test/package
 
       - name: Test package
         run: npm run test:package
-        working-directory: packages/rollup-plugin
+        working-directory: packages/integrations/rollup
 
   tests:
     needs:

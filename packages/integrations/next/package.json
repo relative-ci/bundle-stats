@@ -37,7 +37,7 @@
   "bugs": {
     "url": "https://github.com/relative-ci/bundle-stats/issues"
   },
-  "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/next-plugin#readme",
+  "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/integrations/next#readme",
   "dependencies": {
     "bundle-stats-webpack-plugin": "^5.0.0-beta.1"
   },

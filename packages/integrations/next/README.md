@@ -8,14 +8,14 @@
   <a href="https://relative-ci.com/bundle-analyzer/bundle-stats/demo/bundle-analysis" target="_blank">Bundle analysis</a>
 </p>
 
-<h1 align="center">BundleStats Gatsby plugin</h1>
+<h1 align="center">BundleStats Next.js plugin</h1>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/gatsby-plugin-bundle-stats"><img src="https://img.shields.io/npm/v/gatsby-plugin-bundle-stats.svg" /></a>
-  <a href="https://www.npmjs.com/package/gatsby-plugin-bundle-stats"><img src="https://img.shields.io/npm/dm/gatsby-plugin-bundle-stats.svg" /></a>
-  <img src="https://img.shields.io/node/v/gatsby-plugin-bundle-stats.svg" alt="Node version" />
+  <a href="https://www.npmjs.com/package/next-plugin-bundle-stats"><img src="https://img.shields.io/npm/v/next-plugin-bundle-stats.svg" /></a>
+  <a href="https://www.npmjs.com/package/next-plugin-bundle-stats"><img src="https://img.shields.io/npm/dm/next-plugin-bundle-stats.svg" /></a>
+  <img src="https://img.shields.io/node/v/next-plugin-bundle-stats.svg" alt="Node version" />
   <a href="https://github.com/relative-ci/bundle-stats/actions/workflows/ci.yml"><img alt="GitHub action" src="https://github.com/relative-ci/bundle-stats/actions/workflows/ci.yml/badge.svg" /></a>
-  <a href="https://socket.dev/npm/package/gatsby-plugin-bundle-stats/overview"><img alt="Socket" src="https://socket.dev/api/badge/npm/package/gatsby-plugin-bundle-stats" /></a>
+  <a href="https://socket.dev/npm/package/next-plugin-bundle-stats/overview"><img alt="Socket" src="https://socket.dev/api/badge/npm/package/next-plugin-bundle-stats" /></a>
   <a href="https://github.com/relative-ci/bundle-stats/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/relative-ci/bundle-stats/actions/workflows/codeql.yml/badge.svg"/></a>
 </p>
 <p align="center">
@@ -33,55 +33,53 @@
 
 ## Description
 
-Analyze Gatsby bundle stats(bundle size, assets, modules, packages) and compare the results between different builds.
+Analyze Next.JS bundle stats(bundle size, assets, modules, packages) and compare the results between different builds.
 
 ## How to install
 
 ```shell
-npm install --dev gatsby-plugin-bundle-stats
+npm install --dev next-plugin-bundle-stats
 ```
 
 or
 
 ```shell
-yarn add --dev gatsby-plugin-bundle-stats
+yarn add --dev next-plugin-bundle-stats
 ```
 
-> **Note:** gatsby-plugin-bundle-stats is published as an ES module and requires Node.js >= 22.12 and Gatsby >= 5.3.
+> **Note:** next-plugin-bundle-stats is published as an ES module and requires Node.js >= 22.12. CommonJS configuration files can still load it with `require()`.
 
 ## Available options
 
-See [bundle-stats-webpack-plugin options](https://github.com/relative-ci/bundle-stats/tree/master/packages/webpack-plugin#bundlestatswebpackpluginoptions).
+See [bundle-stats-webpack-plugin options](https://github.com/relative-ci/bundle-stats/tree/master/packages/integrations/webpack#bundlestatswebpackpluginoptions).
 
 ## Examples of usage
 
 ```js
-// In your gatsby-config.js
-module.exports = {
-  plugins: [
-    'gatsby-plugin-bundle-stats'
-  ]
-};
+// In your next.config.mjs
+import createBundleStatsPlugin from 'next-plugin-bundle-stats';
+
+const withBundleStatsPlugin = createBundleStatsPlugin();
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {};
+
+export default withBundleStatsPlugin(nextConfig);
 ```
 
-or with custom options
-
+or with custom options:
 ```js
-// In your gatsby-config.js
-module.exports = {
-  plugins: [
-    {
-      resolve: 'gatsby-plugin-bundle-stats',
-      options: {
-        compare: true,
-        outDir: '../artifacts',
-        stats: {
-          context: './src'
-        }
-      }
-    },
-  ]
-};
+// In your next.config.mjs
+import createBundleStatsPlugin from 'next-plugin-bundle-stats';
+
+const withBundleStatsPlugin = createBundleStatsPlugin({
+  outDir: '../artifacts'
+});
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {};
+
+export default withBundleStatsPlugin(nextConfig);
 ```
 
 ## Other packages
@@ -92,19 +90,19 @@ module.exports = {
 
 CLI to generate bundle stats report.
 
-### [`bundle-stats-webpack-plugin`](https://github.com/relative-ci/bundle-stats/tree/master/packages/webpack-plugin)
+### [`bundle-stats-webpack-plugin`](https://github.com/relative-ci/bundle-stats/tree/master/packages/integrations/webpack)
 
 [![npm](https://img.shields.io/npm/v/bundle-stats-webpack-plugin)](https://www.npmjs.com/package/bundle-stats-webpack-plugin) [![npm](https://img.shields.io/npm/dm/bundle-stats-webpack-plugin)](https://www.npmjs.com/package/bundle-stats-webpack-plugin)
 
 Webpack plugin to generate bundle stats report for webpack/rspack.
 
-### [`next-plugin-bundle-stats`](https://github.com/relative-ci/bundle-stats/tree/master/packages/next-plugin)
+### [`gatsby-plugin-bundle-stats`](https://github.com/relative-ci/bundle-stats/tree/master/packages/integrations/gatsby)
 
-[![npm](https://img.shields.io/npm/v/next-plugin-bundle-stats)](https://www.npmjs.com/package/next-plugin-bundle-stats) [![npm](https://img.shields.io/npm/dm/next-plugin-bundle-stats)](https://www.npmjs.com/package/next-plugin-bundle-stats)
+[![npm](https://img.shields.io/npm/v/gatsby-plugin-bundle-stats)](https://www.npmjs.com/package/gatsby-plugin-bundle-stats) [![npm](https://img.shields.io/npm/dm/gatsby-plugin-bundle-stats)](https://www.npmjs.com/package/gatsby-plugin-bundle-stats)
 
-[Next.js](https://nextjs.org) plugin for [bundle-stats](https://github.com/relative-ci/bundle-stats/tree/master/packages/webpack-plugin).
+[Gatsby](https://www.gatsbyjs.org) plugin for [bundle-stats](https://github.com/relative-ci/bundle-stats/tree/master/packages/integrations/webpack).
 
-### [`rollup-plugin-bundle-stats`](https://github.com/relative-ci/bundle-stats/tree/master/packages/rollup-plugin)
+### [`rollup-plugin-bundle-stats`](https://github.com/relative-ci/bundle-stats/tree/master/packages/integrations/rollup)
 
 [![npm](https://img.shields.io/npm/v/rollup-plugin-bundle-stats)](https://www.npmjs.com/package/rollup-plugin-bundle-stats) [![npm](https://img.shields.io/npm/dm/rollup-plugin-bundle-stats)](https://www.npmjs.com/package/rollup-plugin-bundle-stats)
 
@@ -112,21 +110,19 @@ Rollup plugin to generate bundle stats report for vite/rolldown/rollup.
 
 ## Related projects
 
-### :cyclone: [relative-ci.com](https://relative-ci.com?utm_medium=bundle-stats-gatsby-plugin)
+### :cyclone: [relative-ci.com](https://relative-ci.com?utm_medium=bundle-stats-next-plugin)
 
 #### Automated bundle analysis, reviews and monitoring - Quickly identify and fix bundle regressions before shipping to production.
 
 - :crystal_ball: In-depth bundle stats analysis for every build
 - :chart_with_upwards_trend: Monitor bundle stats changes and identify opportunities for optimizations
-- :bell: Quick feedback with [rule based automated review flow](https://relative-ci.com/documentation/setup/configure/integrations/github-commit-status-review?utm_medium=bundle-stats-gatsby-plugin), [GitHub Pull Request comments](https://relative-ci.com/documentation/setup/configure/integrations/github-pull-request-comment?utm_medium=bundle-stats-gatsby-plugin), [GitHub check reports](https://relative-ci.com/documentation/setup/configure/integrations/github-check-report?utm_medium=bundle-stats-gatsby-plugin), or [Slack messages](https://relative-ci.com/documentation/setup/configure/integrations/slack-notification?utm_medium=bundle-stats-gatsby-plugin)
+- :bell: Quick feedback with [rule based automated review flow](https://relative-ci.com/documentation/setup/configure/integrations/github-commit-status-review?utm_medium=bundle-stats-next-plugin), [GitHub Pull Request comments](https://relative-ci.com/documentation/setup/configure/integrations/github-pull-request-comment?utm_medium=bundle-stats-next-plugin), [GitHub check reports](https://relative-ci.com/documentation/setup/configure/integrations/github-check-report?utm_medium=bundle-stats-next-plugin), or [Slack messages](https://relative-ci.com/documentation/setup/configure/integrations/slack-notification?utm_medium=bundle-stats-next-plugin)
 - :wrench: Support for **webpack**, **vite**, **rspack**, **rollup**, **rolldown**
 - :hammer: Support for all major CI services(CircleCI, GitHub Actions, Gitlab CI, Jenkins, Travis CI)
 - :nut_and_bolt: Support for **npm**, **yarn** and **pnpm**; support for monorepos
-- :two_hearts: [**Always free** for **Open Source**](https://relative-ci.com/open-source?utm_medium=bundle-stats-gatsby-plugin)
+- :two_hearts: [**Always free** for **Open Source**](https://relative-ci.com/open-source?utm_medium=bundle-stats-next-plugin)
 
-[:rocket: Get started](https://relative-ci.com?utm_medium=bundle-stats-gatsby-plugin)
-
-[:rocket: Get started](https://relative-ci.com?utm_medium=bundle-stats-gatsby-plugin)
+[:rocket: Get started](https://relative-ci.com?utm_medium=bundle-stats-next-plugin)
 
 ### :first_quarter_moon: [relative-ci/compare](https://compare.relative-ci.com)
 

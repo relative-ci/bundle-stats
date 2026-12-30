@@ -28,13 +28,16 @@ const config = [
       'packages/*/dist/**',
       'packages/*/types/**',
       'packages/*/storybook-static/**',
+      'packages/integrations/*/dist/**',
+      'packages/integrations/*/types/**',
+      'packages/integrations/*/storybook-static/**',
       'packages/reports/*/dist/**',
       'packages/reports/*/types/**',
       'packages/reports/*/storybook-static/**',
       // Test packages embedded in the repo
       'packages/cli/test/**',
-      'packages/webpack-plugin/test/**',
-      'packages/rollup-plugin/test/**',
+      'packages/integrations/webpack/test/**',
+      'packages/integrations/rollup/test/**',
     ],
   },
 
@@ -191,12 +194,12 @@ const config = [
     },
   },
 
-  // Per-package: plugin-webpack-filter, plugin-webpack-validate, rollup-plugin
+  // Per-package: plugin-webpack-filter, plugin-webpack-validate, integrations/rollup
   {
     files: [
       'packages/plugin-webpack-filter/**',
       'packages/plugin-webpack-validate/**',
-      'packages/rollup-plugin/**',
+      'packages/integrations/rollup/**',
     ],
     rules: {
       'import/no-cycle': ['warn', { maxDepth: 1 }],

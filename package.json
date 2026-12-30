@@ -3,15 +3,15 @@
   "workspaces": [
     "packages/cli",
     "packages/cli-utils",
-    "packages/gatsby-plugin",
-    "packages/next-plugin",
+    "packages/integrations/gatsby",
+    "packages/integrations/next",
+    "packages/integrations/rollup",
+    "packages/integrations/webpack",
     "packages/plugin-webpack-filter",
     "packages/plugin-webpack-validate",
     "packages/reports/html",
-    "packages/rollup-plugin",
     "packages/ui",
-    "packages/utils",
-    "packages/webpack-plugin"
+    "packages/utils"
   ],
   "private": true,
   "description": "Analyze webpack stats(bundle size, assets, modules, packages) and compare the results between different builds.",
