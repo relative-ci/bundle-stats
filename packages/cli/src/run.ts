@@ -18,7 +18,7 @@ import {
   readBaseline,
   readJSONStream,
   writeBaseline,
-} from '@bundle-stats/cli-utils';
+} from '@bundle-stats/node-utils';
 
 import LOCALES from './locales.json';
 

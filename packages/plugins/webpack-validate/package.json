@@ -1,0 +1,52 @@
+{
+  "name": "@bundle-stats/plugin-webpack-validate",
+  "version": "5.0.0-beta.1",
+  "description": "BundleStats webpack validate plugin",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">= 22.12"
+  },
+  "directories": {
+    "dist": "dist"
+  },
+  "scripts": {
+    "build": "npm run clean && tsdown",
+    "clean": "rimraf ./dist",
+    "lint": "eslint .",
+    "type-check": "tsc",
+    "test": "TZ=UTC vitest run src"
+  },
+  "keywords": [],
+  "author": {
+    "name": "Viorel Cojocaru",
+    "email": "vio@relative-ci.com",
+    "url": "https://relative-ci.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/relative-ci/bundle-stats.git"
+  },
+  "bugs": {
+    "url": "https://github.com/relative-ci/bundle-stats/issues"
+  },
+  "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/plugins/webpack-validate#readme",
+  "devDependencies": {
+    "rimraf": "6.1.6",
+    "tsdown": "0.23.13",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "lodash": "4.18.1",
+    "superstruct": "2.0.2"
+  }
+}

@@ -1,9 +1,0 @@
-{
-  "extends": "../../tsconfig.json",
-  "compilerOptions": {
-    // `lib` replaces the inherited value: the @tsconfig/node26 list + DOM (`window` in utils/date)
-    "lib": ["es2025", "ESNext.Collection", "ESNext.Temporal", "DOM"]
-  },
-  "include": ["src/**/*"],
-  "exclude": ["**/__tests__/*"],
-}

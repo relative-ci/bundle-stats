@@ -1,0 +1,49 @@
+{
+  "name": "@bundle-stats/plugin-webpack-filter",
+  "version": "5.0.0-beta.1",
+  "description": "BundleStats webpack filter plugin",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">= 22.12"
+  },
+  "directories": {
+    "dist": "dist"
+  },
+  "scripts": {
+    "build": "npm run clean && tsdown",
+    "clean": "rimraf ./dist",
+    "lint": "eslint .",
+    "type-check": "tsc",
+    "test": "TZ=UTC vitest run src"
+  },
+  "keywords": [],
+  "author": {
+    "name": "Viorel Cojocaru",
+    "email": "vio@relative-ci.com",
+    "url": "https://relative-ci.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/relative-ci/bundle-stats.git"
+  },
+  "bugs": {
+    "url": "https://github.com/relative-ci/bundle-stats/issues"
+  },
+  "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/plugins/webpack-filter#readme",
+  "devDependencies": {
+    "@types/webpack": "5.28.5",
+    "rimraf": "6.1.6",
+    "tsdown": "0.23.13",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

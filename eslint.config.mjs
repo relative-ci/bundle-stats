@@ -28,10 +28,22 @@ const config = [
       'packages/*/dist/**',
       'packages/*/types/**',
       'packages/*/storybook-static/**',
+      'packages/integrations/*/dist/**',
+      'packages/integrations/*/types/**',
+      'packages/integrations/*/storybook-static/**',
+      'packages/plugins/*/dist/**',
+      'packages/plugins/*/types/**',
+      'packages/plugins/*/storybook-static/**',
+      'packages/reports/*/dist/**',
+      'packages/reports/*/types/**',
+      'packages/reports/*/storybook-static/**',
+      'packages/shared/*/dist/**',
+      'packages/shared/*/types/**',
+      'packages/shared/*/storybook-static/**',
       // Test packages embedded in the repo
       'packages/cli/test/**',
-      'packages/webpack-plugin/test/**',
-      'packages/rollup-plugin/test/**',
+      'packages/integrations/webpack/test/**',
+      'packages/integrations/rollup/test/**',
     ],
   },
 
@@ -188,12 +200,12 @@ const config = [
     },
   },
 
-  // Per-package: plugin-webpack-filter, plugin-webpack-validate, rollup-plugin
+  // Per-package: plugins/webpack-filter, plugins/webpack-validate, integrations/rollup
   {
     files: [
-      'packages/plugin-webpack-filter/**',
-      'packages/plugin-webpack-validate/**',
-      'packages/rollup-plugin/**',
+      'packages/plugins/webpack-filter/**',
+      'packages/plugins/webpack-validate/**',
+      'packages/integrations/rollup/**',
     ],
     rules: {
       'import/no-cycle': ['warn', { maxDepth: 1 }],
@@ -202,17 +214,17 @@ const config = [
     },
   },
 
-  // Per-package: utils
+  // Per-package: shared/utils
   {
-    files: ['packages/utils/**'],
+    files: ['packages/shared/utils/**'],
     rules: {
       'import/no-cycle': [2, { maxDepth: 1 }],
     },
   },
 
-  // Per-package: html-templates (root-level overrides)
+  // Per-package: reports/html (root-level overrides)
   {
-    files: ['packages/html-templates/**'],
+    files: ['packages/reports/html/**'],
     languageOptions: {
       globals: {
         __DEVELOPMENT__: true,
@@ -242,9 +254,9 @@ const config = [
     },
   },
 
-  // Per-package: html-templates src (webpack resolver for aliases)
+  // Per-package: reports/html src (webpack resolver for aliases)
   {
-    files: ['packages/html-templates/src/**/*.{js,jsx}'],
+    files: ['packages/reports/html/src/**/*.{js,jsx}'],
     settings: {
       'import/resolver': {
         webpack: {

@@ -1,0 +1,16 @@
+.env
+.eslintignore
+.eslintrc.js
+artifacts
+build
+dist/*
+!dist/index.html
+jest.config.js
+postcss.config.js
+settings.js
+src
+storybook
+storybook-static
+stylelint.config.js
+webpack.config.*
+__snapshots__

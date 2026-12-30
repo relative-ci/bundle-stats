@@ -1,7 +1,13 @@
 {
   "$schema": "./node_modules/knip/schema-jsonc.json",
   // Declarations emitted by the build, already covered by the sources
-  "ignore": ["packages/*/dist/**"],
+  "ignore": [
+    "packages/*/dist/**",
+    "packages/integrations/*/dist/**",
+    "packages/plugins/*/dist/**",
+    "packages/reports/*/dist/**",
+    "packages/shared/*/dist/**"
+  ],
   "workspaces": {
     ".": {
       "ignoreDependencies": [
@@ -13,16 +19,16 @@
         "verdaccio"
       ]
     },
-    "packages/gatsby-plugin": {
+    "packages/integrations/gatsby": {
       "entry": ["gatsby-node.js"]
     },
-    "packages/html-templates": {
+    "packages/reports/html": {
       // Alias defined in build/storybook/main.mjs
       "paths": {
-        "Fixtures/*": ["../../fixtures/*"]
+        "Fixtures/*": ["../../../fixtures/*"]
       }
     },
-    "packages/ui": {
+    "packages/shared/ui": {
       "ignoreDependencies": [
         // Imported by src/css/default.css, knip does not parse CSS
         "modern-css-reset",
@@ -31,10 +37,10 @@
       ]
     },
     // test/package directories are standalone packages, with their own package.json
-    "packages/rollup-plugin": {
+    "packages/integrations/rollup": {
       "vitest": false
     },
-    "packages/webpack-plugin": {
+    "packages/integrations/webpack": {
       "vitest": {
         "config": ["vitest.config.ts"],
         "entry": ["src/**/*.test.js"]

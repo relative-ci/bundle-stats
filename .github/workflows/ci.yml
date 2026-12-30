@@ -23,7 +23,7 @@ jobs:
       - name: Upload webpack stats file
         uses: relative-ci/agent-upload-artifact-action@v2.0.0
         with:
-          webpackStatsFile: ./packages/html-templates/artifacts/webpack-stats.json
+          webpackStatsFile: ./packages/reports/html/artifacts/webpack-stats.json
 
       - name: Upload build files
         uses: actions/upload-artifact@v7.0.2
@@ -33,6 +33,10 @@ jobs:
           # add glob on the first directory to force paths relative to current directory
           path: |
             packages*/*/dist/**
+            packages*/integrations/*/dist/**
+            packages*/plugins/*/dist/**
+            packages*/reports/*/dist/**
+            packages*/shared/*/dist/**
             packages/cli/__fixtures__/*
 
       # Publish new version to local registry
@@ -275,7 +279,7 @@ jobs:
 
       - name: Test package
         run: npm run test:package -- -t ${{ matrix.webpack }}
-        working-directory: packages/webpack-plugin
+        working-directory: packages/integrations/webpack
 
   test-package-rollup-plugin:
     needs:
@@ -332,11 +336,11 @@ jobs:
         run: |
           npm install --force
           npm install --no-save --force rollup@${{ matrix.rollup }}
-        working-directory: packages/rollup-plugin/test/package
+        working-directory: packages/integrations/rollup/test/package
 
       - name: Test package
         run: npm run test:package
-        working-directory: packages/rollup-plugin
+        working-directory: packages/integrations/rollup
 
   tests:
     needs:
