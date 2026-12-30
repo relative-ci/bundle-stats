@@ -14,7 +14,7 @@
   },
   "overrides": {
     "rollup-plugin-webpack-stats": {
-      "rollup-plugin-stats": "*"
+      "rollup-plugin-stats": "beta"
     }
   }
 }

@@ -3,5 +3,6 @@
 node_modules
 dist
 artifacts
-test/package/*/dist
+test/package/*/dist*
+test/package/package-lock.json
 test/package/*/package-lock.json

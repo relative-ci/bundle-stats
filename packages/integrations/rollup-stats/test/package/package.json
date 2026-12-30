@@ -1,0 +1,10 @@
+{
+  "name": "test-rollup-plugin-stats",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Test runner shared by the bundler packages, isolated from the bundler versions under test",
+  "devDependencies": {
+    "memfs": "4.80.1",
+    "vitest": "^5.1.2"
+  }
+}

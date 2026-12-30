@@ -13,9 +13,7 @@
   "license": "ISC",
   "devDependencies": {
     "cross-env": "^7.0.3",
-    "memfs": "4.80.1",
     "rollup-plugin-stats": "*",
-    "vite": "^8.0.0",
-    "vitest": "^5.1.2"
+    "vite": "^8.0.0"
   }
 }
