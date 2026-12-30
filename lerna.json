@@ -6,6 +6,6 @@
     "packages/reports/*",
     "packages/shared/*"
   ],
-  "version": "5.0.0-beta.1",
+  "version": "5.0.0-beta.2",
   "$schema": "node_modules/lerna/schemas/lerna-schema.json"
 }

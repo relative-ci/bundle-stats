@@ -1,6 +1,6 @@
 {
   "name": "rollup-plugin-bundle-stats",
-  "version": "5.0.0-beta.1",
+  "version": "5.0.0-beta.2",
   "description": "Analyze Rollup/Vite/Rolldown bundle stats(bundle size, assets, modules, packages) and compare the results between different builds",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
@@ -56,7 +56,7 @@
   },
   "homepage": "https://github.com/relative-ci/bundle-stats/blob/master/packages/integrations/rollup#readme",
   "dependencies": {
-    "@bundle-stats/node-utils": "^5.0.0-beta.1",
+    "@bundle-stats/node-utils": "^5.0.0-beta.2",
     "rollup-plugin-stats": "3.0.3",
     "rollup-plugin-webpack-stats": "^4.0.3"
   },
