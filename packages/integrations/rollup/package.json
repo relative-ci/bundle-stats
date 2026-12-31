@@ -61,7 +61,7 @@
     "rollup-plugin-webpack-stats": "^4.0.3"
   },
   "devDependencies": {
-    "rimraf": "6.1.6",
+    "rimraf": "6.1.7",
     "rollup": "5.2.1",
     "tsdown": "0.23.13",
     "typescript": "6.0.3"
