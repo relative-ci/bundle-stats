@@ -74,6 +74,6 @@
     "http-server": "14.1.1",
     "rimraf": "6.1.7",
     "tsdown": "^0.23.13",
-    "typescript": "6.0.3"
+    "typescript": "7.1.2"
   }
 }
