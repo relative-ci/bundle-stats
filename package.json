@@ -23,12 +23,10 @@
     "@eslint/eslintrc": "3.3.7",
     "@eslint/js": "10.0.1",
     "@tsconfig/node26": "26.0.2",
-    "@types/react": "18.3.33",
     "@typescript-eslint/eslint-plugin": "8.79.0",
     "@typescript-eslint/parser": "8.79.0",
     "@vitest/browser": "5.1.2",
     "@vitest/browser-playwright": "5.1.2",
-    "dotenv": "18.0.10",
     "eslint": "10.17.0",
     "eslint-config-airbnb": "19.0.4",
     "eslint-config-prettier": "10.3.0",
@@ -47,8 +45,6 @@
     "lint-staged": "17.7.1",
     "playwright": "1.66.1",
     "prettier": "3.10.3",
-    "react-is": "^18.3.1",
-    "rimraf": "6.1.7",
     "typescript": "6.0.3",
     "verdaccio": "^7.2.1",
     "vitest": "5.1.2",
@@ -107,8 +103,5 @@
     "@vitest/browser": "$@vitest/browser",
     "@vitest/browser-playwright": "$@vitest/browser-playwright",
     "vitest": "$vitest"
-  },
-  "dependencies": {
-    "@eslint/compat": "^2.1.0"
   }
 }
