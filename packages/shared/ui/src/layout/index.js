@@ -1,5 +1,5 @@
-export { Box } from './box';
-export { Footer } from './footer';
-export { Separator } from './separator';
-export { Stack } from './stack';
-export { FlexStack } from './flex-stack';
+export * from './box';
+export * from './footer';
+export * from './separator';
+export * from './stack';
+export * from './flex-stack';
