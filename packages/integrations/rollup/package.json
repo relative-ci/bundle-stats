@@ -64,7 +64,7 @@
     "rimraf": "6.1.7",
     "rollup": "5.2.1",
     "tsdown": "0.23.13",
-    "typescript": "6.0.3"
+    "typescript": "7.1.2"
   },
   "peerDependencies": {
     "rolldown": "^1.0.0-beta.0",
