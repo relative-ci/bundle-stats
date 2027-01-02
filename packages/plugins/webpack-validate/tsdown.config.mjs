@@ -8,4 +8,7 @@ export default defineConfig({
   sourcemap: true,
   hash: false,
   minify: false,
+  deps: {
+    resolveDepSubpath: true,
+  },
 });
